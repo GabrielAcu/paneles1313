@@ -18,7 +18,7 @@ export default function CalculadoraPage() {
         </h1>
         <p className="m-0 max-w-[60ch] text-[var(--muted)]">
           Cargá el ancho y el alto (o largo) de tu pared o piso para estimar la cantidad de piezas y
-          enviarle la consulta lista a <strong>{SITE.contactName}</strong>.
+          enviale la consulta lista a <strong>{SITE.contactName}</strong>.
         </p>
       </header>
 

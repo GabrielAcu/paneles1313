@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
+import { useCart } from "@/components/CartContext";
 import { buildWaUrl, SITE } from "@/lib/config";
 
 const NAV_ITEMS = [
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { totalCount, setIsOpen } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("light");
 
@@ -81,6 +83,21 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label={`Abrir carrito (${totalCount} productos)`}
+            title="Ver carrito de pedido"
+            className="relative grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            {totalCount > 0 && (
+              <span className="absolute -right-1 -top-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-[var(--wa)] px-1 text-[10px] font-bold text-white shadow">
+                {totalCount}
+              </span>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}

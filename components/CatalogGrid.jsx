@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ShoppingBag } from "lucide-react";
+import { useCart } from "@/components/CartContext";
 import { buildWaUrl, MAIN_PRODUCTS } from "@/lib/config";
 
 const FILTERS = [
@@ -12,6 +14,7 @@ const FILTERS = [
 
 export default function CatalogGrid() {
   const [active, setActive] = useState("todos");
+  const { addItem } = useCart();
 
   const visible =
     active === "todos"
@@ -73,14 +76,32 @@ export default function CatalogGrid() {
               <span className="font-display mt-1 text-lg font-bold text-[var(--teal)]">
                 {p.price}
               </span>
-              <a
-                href={buildWaUrl(p.waMsg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex w-full items-center justify-center rounded-full bg-[var(--wa)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
-              >
-                Consultar por WhatsApp
-              </a>
+              <div className="mt-auto flex flex-col gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    addItem({
+                      id: p.id,
+                      title: p.title,
+                      image: p.image,
+                      unitPrice: p.unitPrice,
+                      promo10: p.promo10,
+                    })
+                  }
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--teal)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  <span>Agregar al carrito</span>
+                </button>
+                <a
+                  href={buildWaUrl(p.waMsg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--wa)] hover:text-[var(--wa)]"
+                >
+                  Consultar directo por WhatsApp
+                </a>
+              </div>
             </div>
           </article>
         ))}

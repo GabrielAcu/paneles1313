@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, ShoppingBag, X } from "lucide-react";
+import { useCart } from "@/components/CartContext";
 import { buildWaUrl, MODEL_CATEGORIES } from "@/lib/config";
 
 export default function ModelsGallery({ initialModels = [], limit = 0, showControls = true }) {
   const [models] = useState(initialModels);
+  const { addItem } = useCart();
   const [category, setCategory] = useState("todos");
   const [query, setQuery] = useState("");
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -114,18 +116,33 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
 
               <div className="flex flex-1 flex-col gap-2.5 p-3.5">
                 <h3 className="text-sm font-bold leading-snug">{m.title}</h3>
-                <a
-                  href={buildWaUrl(waMessageFor(m))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-auto inline-flex w-full items-center justify-center rounded-full px-3 py-2 text-xs font-semibold transition ${
-                    m.inStock
-                      ? "bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)]"
-                      : "border border-[var(--line)] bg-transparent text-[var(--ink)] hover:border-[var(--ink)]"
-                  }`}
-                >
-                  {m.inStock ? "Consultar" : "Consultar reposición"}
-                </a>
+                {m.inStock ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addItem({
+                        id: `model-${m.id}`,
+                        code: m.code,
+                        title: m.title,
+                        image: m.imageUrl,
+                        unitPrice: null,
+                      })
+                    }
+                    className="mt-auto inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--teal)] px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90"
+                  >
+                    <ShoppingBag className="h-3.5 w-3.5" />
+                    <span>Agregar</span>
+                  </button>
+                ) : (
+                  <a
+                    href={buildWaUrl(waMessageFor(m))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex w-full items-center justify-center rounded-full border border-[var(--line)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]"
+                  >
+                    Consultar reposición
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -186,14 +203,35 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
                 </span>
                 <h3 className="text-lg font-bold">{activeModal.title}</h3>
               </div>
-              <a
-                href={buildWaUrl(waMessageFor(activeModal))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-[var(--wa)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--wa-hover)]"
-              >
-                {activeModal.inStock ? "Consultar este modelo" : "Consultar reposición"}
-              </a>
+              <div className="flex flex-wrap gap-2">
+                {activeModal.inStock && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addItem({
+                        id: `model-${activeModal.id}`,
+                        code: activeModal.code,
+                        title: activeModal.title,
+                        image: activeModal.imageUrl,
+                        unitPrice: null,
+                      });
+                      setLightboxIdx(null);
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--teal)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    <span>Agregar al carrito</span>
+                  </button>
+                )}
+                <a
+                  href={buildWaUrl(waMessageFor(activeModal))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-[var(--wa)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--wa-hover)]"
+                >
+                  {activeModal.inStock ? "Consultar directo" : "Consultar reposición"}
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ShoppingBag } from "lucide-react";
+import { useCart } from "@/components/CartContext";
 import { buildWaUrl, SITE } from "@/lib/config";
 
 function formatARS(value) {
@@ -8,6 +10,7 @@ function formatARS(value) {
 }
 
 export default function Calculator() {
+  const { addItem, setWithInstall: setCartInstall } = useCart();
   const [product, setProduct] = useState("placas");
   const [width, setWidth] = useState("3");
   const [height, setHeight] = useState("2.4");
@@ -21,20 +24,57 @@ export default function Calculator() {
 
   let qtyText = "Según rollo / tira";
   let priceText = "A confirmar";
+  let calcCount = 1;
   let waMsg = `Hola Camila! Quiero cotizar paneles de listones o vinilos en Espacio Revestido para una superficie de ${w} m × ${h} m (${areaText}). ¿Me pasás opciones y precios?`;
 
   if (product === "placas") {
-    const count = Math.ceil(area / 0.36);
-    const total = Math.floor(count / 10) * 45000 + (count % 10) * 5000;
-    qtyText = `${count} ${count === 1 ? "placa" : "placas"}`;
+    calcCount = Math.ceil(area / 0.36);
+    const total = Math.floor(calcCount / 10) * 45000 + (calcCount % 10) * 5000;
+    qtyText = `${calcCount} ${calcCount === 1 ? "placa" : "placas"}`;
     priceText = formatARS(total);
     waMsg = `Hola Camila! Usé la calculadora de Espacio Revestido para Placas símil mármol 60x60: ${w} m × ${h} m (${areaText}). Me dio aprox. ${qtyText} (estimado ${priceText}). ¿Tienen stock?`;
   } else if (product === "piso") {
-    const planks = Math.ceil(area / 0.135);
-    const total = planks * 3000;
-    qtyText = `${planks} ${planks === 1 ? "listón" : "listones"}`;
+    calcCount = Math.ceil(area / 0.135);
+    const total = calcCount * 3000;
+    qtyText = `${calcCount} ${calcCount === 1 ? "listón" : "listones"}`;
     priceText = formatARS(total);
     waMsg = `Hola Camila! Usé la calculadora de Espacio Revestido para Piso autoadhesivo 90x15: ${w} m × ${h} m (${areaText}). Me dio aprox. ${qtyText} (estimado ${priceText}). ¿Tienen stock?`;
+  }
+
+  function handleAddCalculated() {
+    if (withInstall) setCartInstall(true);
+    if (product === "placas") {
+      addItem(
+        {
+          id: "placas-marmol",
+          title: "Placas símil mármol 60×60",
+          image: "/img/placas-marmol.jpg",
+          unitPrice: 5000,
+          promo10: true,
+        },
+        calcCount
+      );
+    } else if (product === "piso") {
+      addItem(
+        {
+          id: "piso-autoadhesivo",
+          title: "Piso autoadhesivo 90×15",
+          image: "/img/piso-autoadhesivo.jpg",
+          unitPrice: 3000,
+        },
+        calcCount
+      );
+    } else {
+      addItem(
+        {
+          id: `otros-${areaText}`,
+          title: `Paneles / Vinilos (${areaText})`,
+          image: "/img/paneles-listones.jpg",
+          unitPrice: null,
+        },
+        1
+      );
+    }
   }
 
   if (withInstall) {
@@ -148,14 +188,24 @@ export default function Calculator() {
           </div>
         </div>
 
-        <a
-          href={buildWaUrl(waMsg)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
-        >
-          Enviar este cálculo por WhatsApp a Camila
-        </a>
+        <div className="flex flex-col gap-2.5 sm:flex-row">
+          <button
+            type="button"
+            onClick={handleAddCalculated}
+            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            <span>Agregar al carrito ({product === "otros" ? areaText : qtyText})</span>
+          </button>
+          <a
+            href={buildWaUrl(waMsg)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex flex-1 items-center justify-center rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
+          >
+            Enviar por WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   );
