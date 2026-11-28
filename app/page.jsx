@@ -72,7 +72,7 @@ export default async function HomePage() {
           </p>
           <div className="animate-hero-in-delay-3 flex flex-wrap gap-3">
             <a
-              href={buildWaUrl("Hola Camila! Quiero consultar por los revestimientos de Espacio Revestido.")}
+              href={buildWaUrl("Hola Camila! Quiero consultar por los revestimientos de Paneles1313.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[var(--wa)] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[var(--wa-hover)]"

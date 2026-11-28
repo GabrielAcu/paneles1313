@@ -7,7 +7,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 export const metadata = {
-  title: "Espacio Revestido · Revestimientos para paredes y pisos sin obra",
+  title: "Paneles1313 · Revestimientos para paredes y pisos sin obra",
   description:
     "Placas símil mármol, paneles de listones símil madera, vinilos y pisos autoadhesivos para renovar tus paredes y pisos sin obra. Consultá con Camila por WhatsApp.",
 };

@@ -38,9 +38,9 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
 
   function waMessageFor(m) {
     if (!m.inStock) {
-      return `Hola Camila! Vi que el modelo ${m.code} (${m.title}) figura sin stock en Espacio Revestido. ¿Cuándo vuelve a entrar?`;
+      return `Hola Camila! Vi que el modelo ${m.code} (${m.title}) figura sin stock en Paneles1313. ¿Cuándo vuelve a entrar?`;
     }
-    return `Hola Camila! Me gustó el modelo ${m.code} (${m.title}) de Espacio Revestido. ¿Tenés stock y precio?`;
+    return `Hola Camila! Me gustó el modelo ${m.code} (${m.title}) de Paneles1313. ¿Tenés stock y precio?`;
   }
 
   const activeModal = lightboxIdx !== null ? filtered[lightboxIdx] : null;

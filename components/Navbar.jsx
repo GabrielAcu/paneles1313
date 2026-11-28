@@ -45,17 +45,17 @@ export default function Navbar() {
       aria-label="Navegación principal"
       className="marble-surface sticky top-0 z-30 border-b-2 border-[var(--gold)] shadow-md"
     >
-      <div className="mx-auto flex min-h-[74px] max-w-[1120px] items-center justify-between gap-4 px-5">
+      <div className="mx-auto flex min-h-[74px] max-w-[1120px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 rounded-full border border-[var(--gold)]/45 bg-[var(--nav-pill)] py-1.5 pl-1.5 pr-3.5 backdrop-blur-md transition hover:border-[var(--teal)]"
+          className="inline-flex min-w-0 items-center gap-2 rounded-full border border-[var(--gold)]/45 bg-[var(--nav-pill)] py-1.5 pl-1.5 pr-3 backdrop-blur-md transition hover:border-[var(--teal)] sm:gap-2.5 sm:pr-3.5"
         >
-          <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--teal)] to-[var(--gold)] text-sm font-extrabold text-white">
-            ER
+          <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--teal)] to-[var(--gold)] text-xs font-extrabold text-white">
+            P13
           </span>
-          <span className="flex flex-col leading-tight">
-            <strong className="font-display text-[1rem]">{SITE.brand}</strong>
-            <small className="text-xs text-[var(--muted)]">{SITE.handle}</small>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <strong className="font-display truncate text-[0.98rem] sm:text-[1.02rem]">{SITE.brand}</strong>
+            <small className="truncate text-xs text-[var(--muted)]">{SITE.handle}</small>
           </span>
         </Link>
 
@@ -82,13 +82,13 @@ export default function Navbar() {
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label={`Abrir carrito (${totalCount} productos)`}
             title="Ver carrito de pedido"
-            className="relative grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
+            className="relative grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
           >
             <ShoppingBag className="h-4 w-4" />
             {totalCount > 0 && (
@@ -106,16 +106,16 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label="Cambiar tema claro u oscuro"
             title="Cambiar tema"
-            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
+            className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <a
-            href={buildWaUrl("Hola Camila! Quiero consultar por los revestimientos de Espacio Revestido.")}
+            href={buildWaUrl("Hola Camila! Quiero consultar por los revestimientos de Paneles1313.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full bg-[var(--wa)] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
+            className="hidden items-center rounded-full bg-[var(--wa)] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)] md:inline-flex"
           >
             WhatsApp
           </a>
@@ -125,7 +125,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Abrir menú"
             aria-expanded={menuOpen}
-            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm md:hidden"
+            className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/60 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
