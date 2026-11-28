@@ -1,0 +1,36 @@
+import "./globals.css";
+import { CartProvider } from "@/components/CartContext";
+import CartDrawer from "@/components/CartDrawer";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import WhatsAppFab from "@/components/WhatsAppFab";
+
+export const metadata = {
+  title: "Espacio Revestido · Revestimientos para paredes y pisos sin obra",
+  description:
+    "Placas símil mármol, paneles de listones símil madera, vinilos y pisos autoadhesivos para renovar tus paredes y pisos sin obra. Consultá con Camila por WhatsApp.",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen antialiased">
+        <CartProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppFab />
+          <CartDrawer />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

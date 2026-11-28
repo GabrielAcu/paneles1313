@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-soft: #efede8;
+  --ink: #1c2326;
+  --muted: #5a666a;
+  --teal: #0f5e63;
+  --gold: #b88a2a;
+  --blush: #f0d9df;
+  --wa: #128c4a;
+  --wa-hover: #0e723c;
+  --line: #e1ddd5;
+  --nav-veil: rgba(252, 250, 246, 0.72);
+  --nav-pill: rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="dark"] {
+  --bg: #12191b;
+  --surface: #1b2528;
+  --surface-soft: #223034;
+  --ink: #f1efe9;
+  --muted: #a3b0b3;
+  --teal: #5cc0c6;
+  --gold: #e0b85a;
+  --blush: #3a2a30;
+  --wa: #2fbf71;
+  --wa-hover: #25a35f;
+  --line: #2c3a3e;
+  --nav-veil: rgba(15, 22, 24, 0.78);
+  --nav-pill: rgba(27, 37, 40, 0.84);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+/* Fondo de placa símil mármol compartido por el navbar en PC y el menú hamburguesa */
+.marble-surface {
+  background-image:
+    linear-gradient(var(--nav-veil), var(--nav-veil)),
+    url("/img/navbar-marmol.jpg");
+  background-size: cover;
+  background-position: center;
+}

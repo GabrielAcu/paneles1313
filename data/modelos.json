@@ -1,0 +1,21 @@
+[
+  { "id": 1, "code": "Cód. 152", "title": "Mármol Blanco y Dorado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.35 (1).jpeg", "inStock": true },
+  { "id": 2, "code": "Cód. D-250", "title": "Mármol Blanco, Gris y Oro", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.39.jpeg", "inStock": true },
+  { "id": 3, "code": "Cód. 216", "title": "Mármol Blanco y Gris Veteado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.37 (3).jpeg", "inStock": true },
+  { "id": 4, "code": "Calacatta Oro", "title": "Mármol Blanco, Gris y Dorado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (3).jpeg", "inStock": true },
+  { "id": 5, "code": "Negro Marquina", "title": "Mármol Negro Vetas Blancas", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (2).jpeg", "inStock": true },
+  { "id": 6, "code": "Gris Piedra", "title": "Mármol Gris Ahumado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (1).jpeg", "inStock": true },
+  { "id": 7, "code": "Cód. 179", "title": "Mármol Gris Violáceo y Cobre", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.37 (1).jpeg", "inStock": true },
+  { "id": 8, "code": "Cód. 84", "title": "Mármol Ondas Negro y Dorado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.37.jpeg", "inStock": true },
+  { "id": 9, "code": "Cód. 221", "title": "Mármol Turquesa, Blanco y Oro", "category": "color", "file": "WhatsApp Image 2026-11-27 at 13.06.36 (2).jpeg", "inStock": true },
+  { "id": 10, "code": "Cód. D235", "title": "Mármol Aguamarina y Dorado", "category": "color", "file": "WhatsApp Image 2026-11-27 at 13.06.37 (2).jpeg", "inStock": true },
+  { "id": 11, "code": "Cód. 230", "title": "Mármol Esmeralda y Dorado", "category": "color", "file": "WhatsApp Image 2026-11-27 at 13.06.36 (3).jpeg", "inStock": true },
+  { "id": 12, "code": "Cód. D-256", "title": "Mármol Celeste Cielo y Oro", "category": "color", "file": "WhatsApp Image 2026-11-27 at 13.06.37 (4).jpeg", "inStock": true },
+  { "id": 13, "code": "Cód. D-258", "title": "Mármol Lila y Dorado", "category": "color", "file": "WhatsApp Image 2026-11-27 at 13.06.38.jpeg", "inStock": true },
+  { "id": 14, "code": "Cód. 3", "title": "Mármol Rosa Viejo y Oro", "category": "color", "file": "WhatsApp Image 2026-11-27 at 13.06.35 (2).jpeg", "inStock": true },
+  { "id": 15, "code": "Cód. 37", "title": "Azulejo Subway Blanco", "category": "especiales", "file": "WhatsApp Image 2026-11-27 at 13.06.36.jpeg", "inStock": true },
+  { "id": 16, "code": "Cód. 103", "title": "Hexágonos Gris y Plata", "category": "especiales", "file": "WhatsApp Image 2026-11-27 at 13.06.36 (4).jpeg", "inStock": true },
+  { "id": 17, "code": "Cód. 219", "title": "Símil Madera Veteada", "category": "especiales", "file": "WhatsApp Image 2026-11-27 at 13.06.36 (1).jpeg", "inStock": true },
+  { "id": 18, "code": "Cód. 200", "title": "Hojas Doradas sobre Blanco", "category": "especiales", "file": "WhatsApp Image 2026-11-27 at 13.06.35 (3).jpeg", "inStock": true },
+  { "id": 19, "code": "3D Rosa", "title": "Mariposas 3D Rosa Pastel", "category": "especiales", "file": "WhatsApp Image 2026-11-27 at 13.06.35.jpeg", "inStock": true }
+]
