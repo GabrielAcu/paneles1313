@@ -92,7 +92,10 @@ export default function Navbar() {
           >
             <ShoppingBag className="h-4 w-4" />
             {totalCount > 0 && (
-              <span className="absolute -right-1 -top-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-[var(--wa)] px-1 text-[10px] font-bold text-white shadow">
+              <span
+                key={totalCount}
+                className="animate-badge-pop absolute -right-1 -top-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-[var(--wa)] px-1 text-[10px] font-bold text-white shadow"
+              >
                 {totalCount}
               </span>
             )}
@@ -131,7 +134,7 @@ export default function Navbar() {
 
       {/* Menú hamburguesa mobile con el MISMO fondo de placa mármol */}
       {menuOpen && (
-        <div className="marble-surface border-t border-[var(--gold)]/40 border-b-2 border-b-[var(--gold)] px-5 py-4 shadow-2xl md:hidden">
+        <div className="marble-surface animate-slide-down border-t border-[var(--gold)]/40 border-b-2 border-b-[var(--gold)] px-5 py-4 shadow-2xl md:hidden">
           <div className="flex flex-col gap-2.5 text-sm font-semibold">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;

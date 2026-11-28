@@ -3,6 +3,7 @@ import { CartProvider } from "@/components/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
 import WhatsAppFab from "@/components/WhatsAppFab";
 
 export const metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-screen antialiased">
         <CartProvider>
+          <ScrollProgress />
           <Navbar />
           <main>{children}</main>
           <Footer />

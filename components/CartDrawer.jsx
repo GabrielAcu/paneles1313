@@ -38,11 +38,11 @@ export default function CartDrawer() {
       role="dialog"
       aria-modal="true"
       aria-label="Carrito de pedido"
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
+      className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col border-l border-[var(--line)] bg-[var(--surface)] shadow-2xl"
+        className="animate-slide-right flex h-full w-full max-w-md flex-col border-l border-[var(--line)] bg-[var(--surface)]/95 shadow-2xl backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="marble-surface flex items-center justify-between border-b-2 border-[var(--gold)] px-5 py-4">
@@ -187,7 +187,7 @@ export default function CartDrawer() {
               href={buildOrderWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
+              className="btn-sheen inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
             >
               <MessageCircle className="h-5 w-5" />
               <span>Enviar pedido por WhatsApp a {SITE.contactName}</span>

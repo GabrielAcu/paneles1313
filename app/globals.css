@@ -5,6 +5,7 @@
 :root {
   --bg: #f6f5f2;
   --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.72);
   --surface-soft: #efede8;
   --ink: #1c2326;
   --muted: #5a666a;
@@ -21,6 +22,7 @@
 :root[data-theme="dark"] {
   --bg: #12191b;
   --surface: #1b2528;
+  --surface-glass: rgba(27, 37, 40, 0.68);
   --surface-soft: #223034;
   --ink: #f1efe9;
   --muted: #a3b0b3;
@@ -43,6 +45,7 @@ body {
   color: var(--ink);
   font-family: "Figtree", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1,
@@ -60,4 +63,288 @@ h4,
     url("/img/navbar-marmol.jpg");
   background-size: cover;
   background-position: center;
+}
+
+/* Glassmorphism translúcido */
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px -14px rgba(15, 94, 99, 0.22);
+}
+
+/* Texto con degradado animado */
+.gradient-text {
+  background: linear-gradient(120deg, var(--teal), var(--gold), var(--teal));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShine 6s linear infinite;
+}
+
+/* Brillo (sheen) al pasar el mouse por botones principales */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Orbes ambientales translúcidos de fondo */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.38;
+  animation: orbFloat 11s ease-in-out infinite alternate;
+}
+
+.ambient-orb-delay {
+  animation-delay: -5.5s;
+}
+
+/* Cinta decorativa infinita (marquee) */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Animaciones de entrada y flotación */
+.animate-float {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-hero-in {
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in-delay-1 {
+  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-hero-in-delay-2 {
+  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-hero-in-delay-3 {
+  animation: heroRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out both;
+}
+
+.animate-fab-pulse {
+  animation: fabPulse 2.8s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Scroll Reveal */
+.reveal-base {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translateY(30px);
+}
+
+.reveal-left {
+  transform: translateX(-32px);
+}
+
+.reveal-right {
+  transform: translateX(32px);
+}
+
+.reveal-scale {
+  transform: scale(0.93);
+}
+
+.reveal-blur {
+  transform: translateY(20px);
+  filter: blur(6px);
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  filter: blur(0) !important;
+}
+
+@keyframes textShine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, -24px, 0) scale(1.12);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fabPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px rgba(18, 140, 74, 0.35), 0 0 0 0 rgba(18, 140, 74, 0.45);
+  }
+  50% {
+    box-shadow: 0 10px 28px rgba(18, 140, 74, 0.45), 0 0 0 10px rgba(18, 140, 74, 0);
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base,
+  .animate-hero-in,
+  .animate-hero-in-delay-1,
+  .animate-hero-in-delay-2,
+  .animate-hero-in-delay-3,
+  .animate-float,
+  .animate-fab-pulse,
+  .ambient-orb,
+  .marquee-track,
+  .gradient-text {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }

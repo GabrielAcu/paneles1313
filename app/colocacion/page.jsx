@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import { buildWaUrl, SITE } from "@/lib/config";
 
 export const metadata = {
@@ -94,94 +95,101 @@ export default function ColocacionPage() {
         </h2>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TIPS.map((t) => (
-            <article
-              key={t.title}
-              className="rounded-[4px_22px_4px_4px] border border-[var(--line)] bg-[var(--surface)] p-5"
-            >
-              <h3 className="mb-2 text-lg font-bold">{t.title}</h3>
-              <p className="m-0 text-sm text-[var(--muted)]">{t.text}</p>
-            </article>
+          {TIPS.map((t, idx) => (
+            <Reveal key={t.title} variant="up" delay={idx * 85} className="flex">
+              <article className="glass-card w-full rounded-[4px_22px_4px_4px] border border-[var(--line)] p-5 hover:border-[var(--teal)]">
+                <h3 className="mb-2 text-lg font-bold">{t.title}</h3>
+                <p className="m-0 text-sm text-[var(--muted)]">{t.text}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        <aside
-          aria-label={`Servicio de colocación con ${SITE.partnerName}`}
-          className="mt-6 grid items-center gap-5 rounded-[6px_32px_6px_6px] border-2 border-[var(--teal)] bg-[var(--surface)] p-6 shadow-sm md:grid-cols-[1.35fr_auto] md:p-8"
-        >
-          <div>
-            <span className="mb-2.5 inline-block rounded-full bg-[var(--teal)]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-              Servicio opcional · Trabajo en conjunto
-            </span>
-            <h3 className="mb-2 text-2xl font-bold">¿Preferís que lo coloquemos por vos?</h3>
-            <p className="mb-3 text-sm text-[var(--muted)]">
-              Sabemos que muchas veces no tenés tiempo, herramientas o simplemente preferís no
-              renegar con cortes y mediciones. En <strong>{SITE.brand}</strong> trabajamos en
-              conjunto con <strong>{SITE.partnerName}</strong> para ofrecerte una colocación
-              prolija, rápida y de confianza.
-            </p>
-            <p className="m-0 rounded-r-lg border-l-[3px] border-[var(--gold)] bg-[var(--surface-soft)] px-3.5 py-2.5 text-sm text-[var(--muted)]">
-              La mano de obra tiene un <strong>costo adicional</strong> al valor de los materiales y
-              se cotiza a medida según la superficie y el tipo de revestimiento. Podés pedir todo
-              resuelto en una sola consulta.
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-2 md:items-end md:text-right">
-            <a
-              href={buildWaUrl(
-                "Hola Camila! Quiero consultar por revestimientos incluyendo el servicio de colocación con Gabriel Construcciones."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
-            >
-              Consultar material + colocación
-            </a>
-            <small className="text-xs text-[var(--muted)]">
-              Coordinamos materiales y colocación en conjunto
-            </small>
-          </div>
-        </aside>
+        <Reveal variant="scale" delay={120}>
+          <aside
+            aria-label={`Servicio de colocación con ${SITE.partnerName}`}
+            className="glass-card mt-6 grid items-center gap-5 rounded-[6px_32px_6px_6px] border-2 border-[var(--teal)] p-6 shadow-sm md:grid-cols-[1.35fr_auto] md:p-8"
+          >
+            <div>
+              <span className="mb-2.5 inline-block rounded-full bg-[var(--teal)]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
+                Servicio opcional · Trabajo en conjunto
+              </span>
+              <h3 className="mb-2 text-2xl font-bold">¿Preferís que lo coloquemos por vos?</h3>
+              <p className="mb-3 text-sm text-[var(--muted)]">
+                Sabemos que muchas veces no tenés tiempo, herramientas o simplemente preferís no
+                renegar con cortes y mediciones. En <strong>{SITE.brand}</strong> trabajamos en
+                conjunto con <strong>{SITE.partnerName}</strong> para ofrecerte una colocación
+                prolija, rápida y de confianza.
+              </p>
+              <p className="m-0 rounded-r-lg border-l-[3px] border-[var(--gold)] bg-[var(--surface-soft)] px-3.5 py-2.5 text-sm text-[var(--muted)]">
+                La mano de obra tiene un <strong>costo adicional</strong> al valor de los materiales
+                y se cotiza a medida según la superficie y el tipo de revestimiento. Podés pedir
+                todo resuelto en una sola consulta.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-2 md:items-end md:text-right">
+              <a
+                href={buildWaUrl(
+                  "Hola Camila! Quiero consultar por revestimientos incluyendo el servicio de colocación con Gabriel Construcciones."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sheen rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
+              >
+                Consultar material + colocación
+              </a>
+              <small className="text-xs text-[var(--muted)]">
+                Coordinamos materiales y colocación en conjunto
+              </small>
+            </div>
+          </aside>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-5 py-8" id="ambientes">
-        <span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-          Inspiración
-        </span>
-        <h2 className="mb-5 text-2xl font-extrabold sm:text-4xl">
-          Ideas según el ambiente que quieras renovar
-        </h2>
+        <Reveal variant="up">
+          <span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
+            Inspiración
+          </span>
+          <h2 className="mb-5 text-2xl font-extrabold sm:text-4xl">
+            Ideas según el ambiente que quieras renovar
+          </h2>
+        </Reveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ROOMS.map((r) => (
-            <article
-              key={r.num}
-              className="rounded-[4px_22px_4px_4px] border border-[var(--line)] bg-[var(--surface)] p-5"
-            >
-              <span className="font-display mb-2 inline-block text-2xl font-extrabold text-[var(--gold)]">
-                {r.num}
-              </span>
-              <h3 className="mb-2 text-lg font-bold">{r.title}</h3>
-              <p className="m-0 text-sm text-[var(--muted)]">{r.text}</p>
-            </article>
+          {ROOMS.map((r, idx) => (
+            <Reveal key={r.num} variant="blur" delay={idx * 90} className="flex">
+              <article className="glass-card w-full rounded-[4px_22px_4px_4px] border border-[var(--line)] p-5 hover:border-[var(--gold)]">
+                <span className="font-display mb-2 inline-block text-2xl font-extrabold text-[var(--gold)]">
+                  {r.num}
+                </span>
+                <h3 className="mb-2 text-lg font-bold">{r.title}</h3>
+                <p className="m-0 text-sm text-[var(--muted)]">{r.text}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-[1120px] px-5 py-8" id="faq">
-        <span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-          Dudas habituales
-        </span>
-        <h2 className="mb-5 text-2xl font-extrabold sm:text-4xl">Preguntas frecuentes</h2>
+        <Reveal variant="up">
+          <span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
+            Dudas habituales
+          </span>
+          <h2 className="mb-5 text-2xl font-extrabold sm:text-4xl">Preguntas frecuentes</h2>
+        </Reveal>
         <div className="grid gap-3">
           {FAQS.map((item, idx) => (
-            <details
-              key={item.q}
-              open={idx === 0}
-              className="rounded-[4px_18px_4px_4px] border border-[var(--line)] bg-[var(--surface)] px-5 py-4"
-            >
-              <summary className="font-display cursor-pointer text-base font-bold">{item.q}</summary>
-              <p className="mb-0 mt-2.5 text-sm text-[var(--muted)]">{item.a}</p>
-            </details>
+            <Reveal key={item.q} variant="up" delay={idx * 65}>
+              <details
+                open={idx === 0}
+                className="glass-card rounded-[4px_18px_4px_4px] border border-[var(--line)] px-5 py-4 hover:border-[var(--teal)]"
+              >
+                <summary className="font-display cursor-pointer text-base font-bold">
+                  {item.q}
+                </summary>
+                <p className="mb-0 mt-2.5 text-sm text-[var(--muted)]">{item.a}</p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </section>

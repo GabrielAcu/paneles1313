@@ -8,7 +8,7 @@ export default function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Consultar por WhatsApp con Camila"
-      className="fixed bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[var(--wa-hover)]"
+      className="animate-fab-pulse btn-sheen fixed bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[var(--wa-hover)]"
     >
       <MessageCircle className="h-5 w-5" />
       <span>WhatsApp</span>

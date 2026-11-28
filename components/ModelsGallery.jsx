@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Search, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/components/CartContext";
+import Reveal from "@/components/Reveal";
 import { buildWaUrl, MODEL_CATEGORIES } from "@/lib/config";
 
 export default function ModelsGallery({ initialModels = [], limit = 0, showControls = true }) {
@@ -86,65 +87,64 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {filtered.map((m, idx) => (
-            <article
-              key={m.id}
-              className="group flex flex-col overflow-hidden rounded-[4px_22px_4px_4px] border border-[var(--line)] bg-[var(--surface)] shadow-sm transition hover:-translate-y-1 hover:border-[var(--teal)]"
-            >
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                aria-label={`Ver en grande ${m.code} - ${m.title}`}
-                className="relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-[var(--surface-soft)]"
-              >
-                <img
-                  src={m.imageUrl}
-                  alt={`${m.code} · ${m.title}`}
-                  loading="lazy"
-                  className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${
-                    !m.inStock ? "grayscale-[45%] brightness-75" : ""
-                  }`}
-                />
-                <span className="font-display absolute left-2.5 top-2.5 rounded-full bg-black/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
-                  {m.code}
-                </span>
-                {!m.inStock && (
-                  <span className="font-display absolute bottom-2.5 right-2.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
-                    Sin stock
+            <Reveal key={m.id} variant="scale" delay={(idx % 5) * 65} className="flex">
+              <article className="glass-card group flex w-full flex-col overflow-hidden rounded-[4px_22px_4px_4px] border border-[var(--line)] shadow-sm hover:border-[var(--teal)]">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(idx)}
+                  aria-label={`Ver en grande ${m.code} - ${m.title}`}
+                  className="relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-[var(--surface-soft)]"
+                >
+                  <img
+                    src={m.imageUrl}
+                    alt={`${m.code} · ${m.title}`}
+                    loading="lazy"
+                    className={`h-full w-full object-cover transition duration-500 group-hover:scale-108 ${
+                      !m.inStock ? "grayscale-[45%] brightness-75" : ""
+                    }`}
+                  />
+                  <span className="font-display absolute left-2.5 top-2.5 rounded-full bg-black/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                    {m.code}
                   </span>
-                )}
-              </button>
+                  {!m.inStock && (
+                    <span className="font-display absolute bottom-2.5 right-2.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
+                      Sin stock
+                    </span>
+                  )}
+                </button>
 
-              <div className="flex flex-1 flex-col gap-2.5 p-3.5">
-                <h3 className="text-sm font-bold leading-snug">{m.title}</h3>
-                {m.inStock ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      addItem({
-                        id: `model-${m.id}`,
-                        code: m.code,
-                        title: m.title,
-                        image: m.imageUrl,
-                        unitPrice: null,
-                      })
-                    }
-                    className="mt-auto inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--teal)] px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90"
-                  >
-                    <ShoppingBag className="h-3.5 w-3.5" />
-                    <span>Agregar</span>
-                  </button>
-                ) : (
-                  <a
-                    href={buildWaUrl(waMessageFor(m))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex w-full items-center justify-center rounded-full border border-[var(--line)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]"
-                  >
-                    Consultar reposición
-                  </a>
-                )}
-              </div>
-            </article>
+                <div className="flex flex-1 flex-col gap-2.5 p-3.5">
+                  <h3 className="text-sm font-bold leading-snug">{m.title}</h3>
+                  {m.inStock ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        addItem({
+                          id: `model-${m.id}`,
+                          code: m.code,
+                          title: m.title,
+                          image: m.imageUrl,
+                          unitPrice: null,
+                        })
+                      }
+                      className="btn-sheen mt-auto inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--teal)] px-3 py-2 text-xs font-semibold text-white transition hover:opacity-95"
+                    >
+                      <ShoppingBag className="h-3.5 w-3.5" />
+                      <span>Agregar</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={buildWaUrl(waMessageFor(m))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto inline-flex w-full items-center justify-center rounded-full border border-[var(--line)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]"
+                    >
+                      Consultar reposición
+                    </a>
+                  )}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       )}
@@ -153,11 +153,11 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-sm"
+          className="animate-fade-in fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-md"
           onClick={() => setLightboxIdx(null)}
         >
           <div
-            className="relative w-full max-w-[620px] overflow-hidden rounded-[8px_28px_8px_8px] border border-[var(--line)] bg-[var(--surface)] shadow-2xl"
+            className="animate-modal-pop relative w-full max-w-[620px] overflow-hidden rounded-[8px_28px_8px_8px] border border-[var(--line)] bg-[var(--surface)]/95 shadow-2xl backdrop-blur-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
