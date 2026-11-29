@@ -82,34 +82,34 @@ export default function Calculator() {
   }
 
   return (
-    <div className="grid items-center gap-7 rounded-[6px_36px_6px_6px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm md:grid-cols-[0.95fr_1.05fr] md:p-9">
+    <div className="grid items-center gap-10 border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-10 md:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <span className="mb-2 inline-block text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
+        <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--sage)]">
           Cálculo orientativo
         </span>
-        <h2 className="mb-3 text-2xl font-extrabold sm:text-3xl">
+        <h2 className="mb-4 text-3xl font-medium sm:text-4xl">
           Estimá piezas y presupuesto al instante
         </h2>
-        <p className="mb-3 text-[var(--muted)]">
+        <p className="mb-4 text-sm text-[var(--muted)]">
           Recomendamos mantener tildado el <strong>10% extra</strong> para cubrir recortes en
           esquinas, zócalos o enchufes.
         </p>
-        <p className="m-0 rounded-r-lg border-l-[3px] border-[var(--gold)] bg-[var(--surface-soft)] px-3.5 py-3 text-sm text-[var(--muted)]">
-          Si preferís no encargarte de instalarlo vos, tildá la opción de colocación y cotizamos
-          también la mano de obra junto a <strong>{SITE.partnerName}</strong>.
+        <p className="m-0 border-l-2 border-[var(--sage)] bg-[var(--bg)] px-4 py-3 text-xs leading-relaxed text-[var(--muted)]">
+          ¿Preferís que lo coloquemos? Tildá la opción de colocación y cotizamos la mano de obra
+          junto a <strong>{SITE.partnerName}</strong>.
         </p>
       </div>
 
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="calc-product" className="text-sm font-semibold">
+          <label htmlFor="calc-product" className="text-xs font-bold uppercase tracking-[0.12em]">
             Producto
           </label>
           <select
             id="calc-product"
             value={product}
             onChange={(e) => setProduct(e.target.value)}
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink)]"
+            className="min-h-11 w-full border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--ink)]"
           >
             <option value="placas">
               Placas símil mármol (60 × 60 cm · $5.000 c/u · 10×$45.000)
@@ -119,10 +119,10 @@ export default function Calculator() {
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3.5">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="calc-width" className="text-sm font-semibold">
-              Ancho (en metros)
+            <label htmlFor="calc-width" className="text-xs font-bold uppercase tracking-[0.12em]">
+              Ancho (metros)
             </label>
             <input
               id="calc-width"
@@ -131,12 +131,12 @@ export default function Calculator() {
               step="0.1"
               value={width}
               onChange={(e) => setWidth(e.target.value)}
-              className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink)]"
+              className="min-h-11 w-full border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--ink)]"
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="calc-height" className="text-sm font-semibold">
-              Alto o largo (en metros)
+            <label htmlFor="calc-height" className="text-xs font-bold uppercase tracking-[0.12em]">
+              Alto o largo (metros)
             </label>
             <input
               id="calc-height"
@@ -145,7 +145,7 @@ export default function Calculator() {
               step="0.1"
               value={height}
               onChange={(e) => setHeight(e.target.value)}
-              className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink)]"
+              className="min-h-11 w-full border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--ink)]"
             />
           </div>
         </div>
@@ -155,9 +155,9 @@ export default function Calculator() {
             type="checkbox"
             checked={waste}
             onChange={(e) => setWaste(e.target.checked)}
-            className="h-4 w-4 accent-[var(--teal)]"
+            className="h-4 w-4 accent-[var(--sage)]"
           />
-          <span>Sumar 10% extra recomendado por recortes y merma</span>
+          <span>Sumar 10% extra recomendado por recortes</span>
         </label>
 
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--muted)]">
@@ -165,43 +165,55 @@ export default function Calculator() {
             type="checkbox"
             checked={withInstall}
             onChange={(e) => setWithInstall(e.target.checked)}
-            className="h-4 w-4 accent-[var(--teal)]"
+            className="h-4 w-4 accent-[var(--sage)]"
           />
           <span>
-            Quiero cotizar también colocación con <strong>{SITE.partnerName}</strong> (costo
+            Incluir cotización de colocación con <strong>{SITE.partnerName}</strong> (costo
             adicional)
           </span>
         </label>
 
-        <div className="grid grid-cols-1 gap-3 rounded-[4px_20px_4px_4px] bg-[var(--blush)] p-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 border border-[var(--line)] bg-[var(--bg)] p-5 sm:grid-cols-3">
           <div>
-            <span className="block text-xs text-[var(--muted)]">Superficie a cubrir</span>
-            <strong className="font-display text-lg text-[var(--teal)]">{areaText}</strong>
+            <span className="block text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              Superficie
+            </span>
+            <strong className="font-serif-display text-2xl font-semibold text-[var(--ink)]">
+              {areaText}
+            </strong>
           </div>
           <div>
-            <span className="block text-xs text-[var(--muted)]">Cantidad estimada</span>
-            <strong className="font-display text-lg text-[var(--teal)]">{qtyText}</strong>
+            <span className="block text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              Estimado
+            </span>
+            <strong className="font-serif-display text-2xl font-semibold text-[var(--ink)]">
+              {qtyText}
+            </strong>
           </div>
           <div>
-            <span className="block text-xs text-[var(--muted)]">Presupuesto orientativo</span>
-            <strong className="font-display text-lg text-[var(--teal)]">{priceText}</strong>
+            <span className="block text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              Presupuesto
+            </span>
+            <strong className="font-serif-display text-2xl font-semibold text-[var(--sage)]">
+              {priceText}
+            </strong>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
             onClick={handleAddCalculated}
-            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+            className="btn-sheen inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--charcoal)] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--sage)] dark:bg-[var(--sage)]"
           >
             <ShoppingBag className="h-4 w-4" />
-            <span>Agregar al carrito ({product === "otros" ? areaText : qtyText})</span>
+            <span>Agregar ({product === "otros" ? areaText : qtyText})</span>
           </button>
           <a
             href={buildWaUrl(waMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[var(--wa)] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--wa-hover)]"
           >
             Enviar por WhatsApp
           </a>

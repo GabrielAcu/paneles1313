@@ -68,31 +68,31 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
   const inStockCount = models.filter((m) => m.inStock).length;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px_20px_4px_4px] border border-[var(--gold)] bg-[var(--gold)]/15 px-4 py-3 text-sm">
-        <div className="flex items-center gap-2">
-          <Database className="h-4 w-4 text-[var(--gold)]" />
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--sage)]/40 bg-[var(--surface)] px-5 py-4 text-sm">
+        <div className="flex items-center gap-2.5">
+          <Database className="h-4 w-4 text-[var(--sage)]" />
           <span>
             <strong>Origen de datos:</strong>{" "}
             {source === "neon"
               ? "Conectado a Neon PostgreSQL"
-              : "Modo local (data/modelos.json) · Listo para conectar Neon vía DATABASE_URL en Vercel"}
+              : "Modo local (JSON) · Listo para conectar Neon vía DATABASE_URL en Vercel"}
           </span>
         </div>
         <Link
           href="/modelos"
-          className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--teal)] hover:border-[var(--teal)]"
+          className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--sage)] underline underline-offset-4"
         >
-          Ver catálogo en la web →
+          Ver catálogo →
         </Link>
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[360px_1fr]">
-        <div className="rounded-[6px_28px_6px_6px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm">
-          <h2 className="mb-4 text-xl font-bold">Subir nuevo modelo</h2>
-          <form onSubmit={handleAdd} className="flex flex-col gap-3.5">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="adm-code" className="text-sm font-semibold">
+      <div className="grid items-start gap-8 lg:grid-cols-[360px_1fr]">
+        <div className="border border-[var(--line)] bg-[var(--surface)] p-6">
+          <h2 className="mb-5 text-2xl font-medium">Subir nuevo modelo</h2>
+          <form onSubmit={handleAdd} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="adm-code" className="text-xs font-bold uppercase tracking-[0.12em]">
                 Código
               </label>
               <input
@@ -101,12 +101,12 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="Ej: Cód. 260"
-                className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
+                className="min-h-11 border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--ink)]"
               />
             </div>
 
-            <div className="flex flex-col gap-1">
-              <label htmlFor="adm-title" className="text-sm font-semibold">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="adm-title" className="text-xs font-bold uppercase tracking-[0.12em]">
                 Nombre / descripción
               </label>
               <input
@@ -115,19 +115,19 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ej: Mármol Arena y Oro"
-                className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
+                className="min-h-11 border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--ink)]"
               />
             </div>
 
-            <div className="flex flex-col gap-1">
-              <label htmlFor="adm-category" className="text-sm font-semibold">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="adm-category" className="text-xs font-bold uppercase tracking-[0.12em]">
                 Categoría
               </label>
               <select
                 id="adm-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
+                className="min-h-11 border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--ink)]"
               >
                 <option value="marmol">Mármol clásico</option>
                 <option value="color">Mármol en color</option>
@@ -135,8 +135,8 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
               </select>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <label htmlFor="adm-image" className="text-sm font-semibold">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="adm-image" className="text-xs font-bold uppercase tracking-[0.12em]">
                 URL de imagen (opcional)
               </label>
               <input
@@ -145,50 +145,48 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://... (Cloudinary / Vercel Blob)"
-                className="rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
+                className="min-h-11 border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--ink)]"
               />
             </div>
 
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+              className="btn-sheen inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--charcoal)] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--sage)] disabled:opacity-50 dark:bg-[var(--sage)]"
             >
               <Plus className="h-4 w-4" />
               <span>{busy ? "Guardando..." : "Agregar al catálogo"}</span>
             </button>
 
             {statusMsg && (
-              <p className="m-0 text-xs font-semibold text-[var(--teal)]">{statusMsg}</p>
+              <p className="m-0 text-xs font-semibold text-[var(--sage)]">{statusMsg}</p>
             )}
           </form>
         </div>
 
-        <div className="rounded-[6px_28px_6px_6px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-xl font-bold">Modelos cargados</h2>
-              <small className="text-[var(--muted)]">
-                {models.length} modelos ({inStockCount} en stock · {models.length - inStockCount}{" "}
-                sin stock)
-              </small>
-            </div>
+        <div className="border border-[var(--line)] bg-[var(--surface)] p-6">
+          <div className="mb-5">
+            <h2 className="text-2xl font-medium">Modelos cargados</h2>
+            <small className="text-xs text-[var(--muted)]">
+              {models.length} modelos ({inStockCount} en stock · {models.length - inStockCount} sin
+              stock)
+            </small>
           </div>
 
           <div className="grid gap-3">
             {models.map((m) => (
               <div
                 key={m.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3"
+                className="flex flex-wrap items-center justify-between gap-3 border border-[var(--line)] bg-[var(--bg)] p-3"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3.5">
                   <img
                     src={m.imageUrl}
                     alt={m.title}
-                    className="h-16 w-14 shrink-0 rounded-lg object-cover"
+                    className="h-16 w-14 shrink-0 object-cover"
                   />
                   <div>
-                    <strong className="font-display block text-sm">
+                    <strong className="block text-sm font-semibold">
                       {m.code} · {m.title}
                     </strong>
                     <small className="text-xs text-[var(--muted)]">
@@ -199,10 +197,10 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
 
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-bold ${
+                    className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide ${
                       m.inStock
-                        ? "bg-[var(--teal)]/15 text-[var(--teal)]"
-                        : "bg-red-500/15 text-red-500"
+                        ? "bg-[var(--sage)]/15 text-[var(--sage)]"
+                        : "bg-red-500/15 text-red-600"
                     }`}
                   >
                     {m.inStock ? "En stock" : "Sin stock"}
@@ -211,16 +209,16 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
                   <button
                     type="button"
                     onClick={() => handleToggleStock(m)}
-                    className="cursor-pointer rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
+                    className="min-h-9 cursor-pointer rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sage)] hover:text-[var(--sage)]"
                   >
-                    {m.inStock ? "Marcar sin stock" : "Marcar en stock"}
+                    {m.inStock ? "Sin stock" : "En stock"}
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleDelete(m.id)}
                     aria-label={`Quitar ${m.code}`}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-red-500 hover:text-red-500"
+                    className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-red-600 hover:text-red-600"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Quitar</span>

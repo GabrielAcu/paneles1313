@@ -21,10 +21,10 @@ export default function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[3px] bg-transparent"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-[var(--teal)] via-[var(--gold)] to-[var(--wa)] transition-[width] duration-150 ease-out"
+        className="h-full bg-[var(--sage)] transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

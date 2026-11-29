@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Calculator from "@/components/Calculator";
 import { SITE } from "@/lib/config";
 
@@ -9,44 +10,42 @@ export const metadata = {
 export default function CalculadoraPage() {
   return (
     <>
-      <header className="mx-auto max-w-[1120px] px-5 pb-4 pt-9">
-        <span className="mb-3 inline-block rounded-full bg-[var(--teal)]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-          Herramienta rápida
-        </span>
-        <h1 className="mb-2.5 text-3xl font-extrabold sm:text-5xl">
-          Calculá cuánto material necesitás
+      <header className="mx-auto max-w-[1200px] px-6 pb-6 pt-12">
+        <Breadcrumbs current="Calculadora" />
+        <h1 className="mb-3 text-4xl font-medium tracking-tight sm:text-6xl">
+          Calculá tu espacio
         </h1>
-        <p className="m-0 max-w-[60ch] text-[var(--muted)]">
-          Cargá el ancho y el alto (o largo) de tu pared o piso para estimar la cantidad de piezas y
-          enviale la consulta lista a <strong>{SITE.contactName}</strong>.
+        <p className="m-0 max-w-xl text-sm text-[var(--muted)] sm:text-base">
+          Ingresá las medidas aproximadas de tu pared o piso y estimá al instante la cantidad de
+          piezas y presupuesto orientativo.
         </p>
       </header>
 
-      <section className="mx-auto max-w-[1120px] px-5 py-8">
+      <section className="mx-auto max-w-[1200px] px-6 py-10">
         <Calculator />
       </section>
 
-      <section className="mx-auto mb-6 max-w-[1120px] px-5 py-6">
-        <div className="flex flex-wrap items-center justify-between gap-5 rounded-[6px_36px_6px_6px] border border-[var(--line)] bg-[var(--surface)] p-7 shadow-sm">
+      <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-6 border border-[var(--line)] bg-[var(--surface)] p-8">
           <div>
-            <span className="mb-1.5 inline-block text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-              ¿Todavía no elegiste el diseño?
+            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-[var(--sage)]">
+              Catálogo visual
             </span>
-            <h2 className="mb-2 text-2xl font-extrabold">Mirá los modelos reales disponibles</h2>
+            <h2 className="mb-1 text-3xl font-medium">¿Todavía no elegiste el diseño?</h2>
             <p className="m-0 text-sm text-[var(--muted)]">
-              Podés elegir por código o color y luego volver a calcular tu espacio.
+              Mirá las fotos reales por código y color antes de enviar tu pedido.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/modelos"
-              className="rounded-full bg-[var(--teal)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+              className="btn-sheen inline-flex min-h-11 items-center rounded-full bg-[var(--charcoal)] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--sage)] dark:bg-[var(--sage)]"
             >
               Ver modelos
             </Link>
             <Link
               href="/colocacion"
-              className="rounded-full border border-[var(--line)] px-5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]"
+              className="inline-flex min-h-11 items-center rounded-full border border-[var(--line)] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink)] transition hover:border-[var(--ink)]"
             >
               Guía de colocación
             </Link>

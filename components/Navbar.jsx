@@ -2,24 +2,25 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, Moon, Search, ShoppingBag, Sparkles, Sun, X } from "lucide-react";
+import { SITE } from "@/lib/config";
 import { useCart } from "@/components/CartContext";
-import { buildWaUrl, SITE } from "@/lib/config";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Inicio" },
   { href: "/modelos", label: "Modelos" },
-  { href: "/calculadora", label: "Calculadora" },
-  { href: "/colocacion", label: "Colocación y FAQ" },
-  { href: "/admin", label: "Admin", isAdmin: true },
+  { href: "/colocacion", label: "Colocación" },
+  { href: "/colocacion#ambientes", label: "Ambientes" },
+  { href: "/admin", label: "Admin" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { totalCount, setIsOpen } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("light");
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     const saved = localStorage.getItem("er-theme");
@@ -40,125 +41,171 @@ export default function Navbar() {
     localStorage.setItem("er-theme", next);
   }
 
-  return (
-    <nav
-      aria-label="Navegación principal"
-      className="marble-surface sticky top-0 z-30 border-b-2 border-[var(--gold)] shadow-md"
-    >
-      <div className="mx-auto flex min-h-[74px] max-w-[1120px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
-        <Link
-          href="/"
-          className="inline-flex min-w-0 items-center gap-2 rounded-full border border-[var(--gold)]/45 bg-[var(--nav-pill)] py-1.5 pl-1.5 pr-3 backdrop-blur-md transition hover:border-[var(--teal)] sm:gap-2.5 sm:pr-3.5"
-        >
-          <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[var(--teal)] to-[var(--gold)] text-xs font-extrabold text-white">
-            P13
-          </span>
-          <span className="flex min-w-0 flex-col leading-tight">
-            <strong className="font-display truncate text-[0.98rem] sm:text-[1.02rem]">{SITE.brand}</strong>
-            <small className="truncate text-xs text-[var(--muted)]">{SITE.handle}</small>
-          </span>
-        </Link>
+  function handleSearchSubmit(e) {
+    e.preventDefault();
+    const q = search.trim();
+    setMenuOpen(false);
+    router.push(q ? `/modelos?q=${encodeURIComponent(q)}` : "/modelos");
+  }
 
-        <div className="hidden items-center gap-1.5 text-sm font-semibold md:flex">
-          {NAV_ITEMS.map((item) => {
-            const active = pathname === item.href;
-            return (
+  return (
+    <header className="sticky top-0 z-30">
+      {/* Barra superior salvia (inspirada en diseño1.png) */}
+      <div className="bg-[var(--sage)] px-4 py-2 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-white sm:text-xs">
+        ✦ Pack 10 placas símil mármol 60×60 por $45.000 · Renovación sin obra · WhatsApp{" "}
+        {SITE.phoneDisplay} ✦
+      </div>
+
+      {/* Barra de navegación editorial oscura con textura sutil de mármol */}
+      <nav aria-label="Navegación principal" className="editorial-nav-bg border-b border-white/10">
+        <div className="mx-auto flex min-h-[68px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Izquierda: Wordmark + Links + Pill CTA (como diseño1.png) */}
+          <div className="flex items-center gap-7">
+            <Link
+              href="/"
+              className="text-lg font-bold tracking-[0.18em] text-white uppercase transition hover:opacity-85"
+            >
+              {SITE.brand}
+            </Link>
+
+            <div className="hidden items-center gap-6 text-[13px] font-medium text-white/85 lg:flex">
+              {NAV_ITEMS.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`transition hover:text-white ${
+                      active ? "text-white underline underline-offset-8" : ""
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+
               <Link
-                key={item.href}
-                href={item.href}
-                className={`rounded-full px-3.5 py-2 backdrop-blur-sm transition ${
-                  active
-                    ? item.isAdmin
-                      ? "border border-[var(--gold)] bg-[var(--gold)] text-white"
-                      : "border border-[var(--teal)] bg-[var(--teal)] text-white"
-                    : item.isAdmin
-                    ? "border border-dashed border-[var(--gold)]/70 bg-[var(--nav-pill)] text-[var(--muted)] hover:bg-[var(--gold)] hover:text-white"
-                    : "border border-transparent bg-[var(--nav-pill)] text-[var(--ink)] hover:border-[var(--gold)] hover:text-[var(--teal)]"
+                href="/calculadora"
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  pathname === "/calculadora"
+                    ? "bg-[var(--sage)] text-white"
+                    : "bg-[#f5f2eb] text-[#22211e] hover:bg-white"
                 }`}
               >
-                {item.label}
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Calculá tu espacio</span>
               </Link>
-            );
-          })}
-        </div>
+            </div>
+          </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setIsOpen(true)}
-            aria-label={`Abrir carrito (${totalCount} productos)`}
-            title="Ver carrito de pedido"
-            className="relative grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
-          >
-            <ShoppingBag className="h-4 w-4" />
-            {totalCount > 0 && (
+          {/* Derecha: Buscador pill (desktop) + Tema + Carrito + Hamburguesa 44x44 (mobile) */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <form onSubmit={handleSearchSubmit} className="relative hidden md:block">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5d5a52]" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Buscar código o color..."
+                aria-label="Buscar modelo por código o color"
+                className="w-48 rounded-full bg-[#f5f2eb] py-1.5 pl-9 pr-3.5 text-xs font-medium text-[#22211e] placeholder:text-[#736f66] focus:w-56 focus:bg-white focus:outline-none transition-all"
+              />
+            </form>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Cambiar tema claro u oscuro"
+              title="Cambiar tema"
+              className="hidden h-10 w-10 cursor-pointer place-items-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white sm:grid"
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              aria-label={`Abrir carrito (${totalCount} productos)`}
+              title="Ver pedido"
+              className="relative inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-white/90 transition hover:bg-white/10 hover:text-white"
+            >
+              <ShoppingBag className="h-5 w-5" />
               <span
                 key={totalCount}
-                className="animate-badge-pop absolute -right-1 -top-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-[var(--wa)] px-1 text-[10px] font-bold text-white shadow"
+                className="animate-badge-pop text-xs font-semibold"
               >
                 {totalCount}
               </span>
-            )}
-          </button>
+            </button>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Cambiar tema claro u oscuro"
-            title="Cambiar tema"
-            className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/50 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm transition hover:border-[var(--teal)]"
-          >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
-          <a
-            href={buildWaUrl("Hola Camila! Quiero consultar por los revestimientos de Paneles1313.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center rounded-full bg-[var(--wa)] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--wa-hover)] md:inline-flex"
-          >
-            WhatsApp
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Abrir menú"
-            aria-expanded={menuOpen}
-            className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--gold)]/60 bg-[var(--nav-pill)] text-[var(--ink)] backdrop-blur-sm md:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            {/* Botón hamburguesa 44x44px amigable con el pulgar (Principio #7) */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={menuOpen}
+              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 lg:hidden"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Menú hamburguesa mobile con el MISMO fondo de placa mármol */}
-      {menuOpen && (
-        <div className="marble-surface animate-slide-down border-t border-[var(--gold)]/40 border-b-2 border-b-[var(--gold)] px-5 py-4 shadow-2xl md:hidden">
-          <div className="flex flex-col gap-2.5 text-sm font-semibold">
-            {NAV_ITEMS.map((item) => {
-              const active = pathname === item.href;
-              return (
+        {/* Menú hamburguesa mobile con el MISMO fondo editorial de mármol */}
+        {menuOpen && (
+          <div className="editorial-nav-bg animate-slide-down border-t border-white/15 px-5 py-5 shadow-2xl lg:hidden">
+            <form onSubmit={handleSearchSubmit} className="relative mb-4">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5d5a52]" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Buscar código o color (ej: 152)..."
+                aria-label="Buscar modelo"
+                className="w-full rounded-full bg-[#f5f2eb] py-2.5 pl-10 pr-4 text-sm text-[#22211e] placeholder:text-[#736f66]"
+              />
+            </form>
+
+            <div className="flex flex-col gap-1.5 text-sm font-medium text-white">
+              <Link
+                href="/"
+                className={`rounded-xl px-4 py-3 transition ${
+                  pathname === "/" ? "bg-white/15" : "hover:bg-white/10"
+                }`}
+              >
+                Inicio
+              </Link>
+              {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-4 py-2.5 backdrop-blur-sm transition ${
-                    active
-                      ? item.isAdmin
-                        ? "bg-[var(--gold)] text-white"
-                        : "bg-[var(--teal)] text-white"
-                      : item.isAdmin
-                      ? "border border-dashed border-[var(--gold)] bg-[var(--nav-pill)] text-[var(--ink)]"
-                      : "bg-[var(--nav-pill)] text-[var(--ink)]"
+                  className={`rounded-xl px-4 py-3 transition ${
+                    pathname === item.href ? "bg-white/15" : "hover:bg-white/10"
                   }`}
                 >
                   {item.label}
                 </Link>
-              );
-            })}
+              ))}
+              <Link
+                href="/calculadora"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#f5f2eb] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#22211e]"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Calculá tu espacio</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="mt-2 flex items-center justify-between rounded-xl border border-white/15 px-4 py-3 text-xs uppercase tracking-[0.12em] text-white/85 sm:hidden"
+              >
+                <span>Modo {theme === "dark" ? "claro" : "oscuro"}</span>
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-    </nav>
+        )}
+      </nav>
+    </header>
   );
 }

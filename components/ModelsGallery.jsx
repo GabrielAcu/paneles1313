@@ -6,12 +6,21 @@ import { useCart } from "@/components/CartContext";
 import Reveal from "@/components/Reveal";
 import { buildWaUrl, MODEL_CATEGORIES } from "@/lib/config";
 
-export default function ModelsGallery({ initialModels = [], limit = 0, showControls = true }) {
+export default function ModelsGallery({
+  initialModels = [],
+  initialQuery = "",
+  limit = 0,
+  showControls = true,
+}) {
   const [models] = useState(initialModels);
   const { addItem } = useCart();
   const [category, setCategory] = useState("todos");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [lightboxIdx, setLightboxIdx] = useState(null);
+
+  useEffect(() => {
+    setQuery(initialQuery);
+  }, [initialQuery]);
 
   const baseList = limit > 0 ? models.slice(0, limit) : models;
   const filtered = baseList.filter((m) => {
@@ -48,17 +57,17 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
   return (
     <>
       {showControls && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar modelos">
             {MODEL_CATEGORIES.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition ${
                   category === c.id
-                    ? "border-[var(--teal)] bg-[var(--teal)] text-white"
-                    : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--teal)] hover:text-[var(--ink)]"
+                    ? "border-[var(--charcoal)] bg-[var(--charcoal)] text-white dark:border-[var(--sage)] dark:bg-[var(--sage)]"
+                    : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
                 }`}
               >
                 {c.label}
@@ -67,28 +76,28 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
           </div>
 
           <div className="relative w-full max-w-xs">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar por código o color (ej: 152)..."
               aria-label="Buscar modelo por código o color"
-              className="w-full rounded-full border border-[var(--line)] bg-[var(--surface)] py-2.5 pl-10 pr-4 text-sm text-[var(--ink)] outline-none focus:border-[var(--teal)]"
+              className="w-full rounded-full border border-[var(--line)] bg-[var(--surface)] py-2.5 pl-11 pr-4 text-sm text-[var(--ink)] outline-none focus:border-[var(--sage)]"
             />
           </div>
         </div>
       )}
 
       {filtered.length === 0 ? (
-        <p className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-8 text-center text-[var(--muted)]">
-          No encontramos modelos que coincidan con tu búsqueda.
+        <p className="border border-[var(--line)] bg-[var(--surface)] p-10 text-center text-sm text-[var(--muted)]">
+          No encontramos modelos que coincidan con “{query}”.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((m, idx) => (
-            <Reveal key={m.id} variant="scale" delay={(idx % 5) * 65} className="flex">
-              <article className="glass-card group flex w-full flex-col overflow-hidden rounded-[4px_22px_4px_4px] border border-[var(--line)] shadow-sm hover:border-[var(--teal)]">
+            <Reveal key={m.id} variant="up" delay={(idx % 4) * 65} className="flex">
+              <article className="editorial-card group flex w-full flex-col overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
@@ -99,22 +108,22 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
                     src={m.imageUrl}
                     alt={`${m.code} · ${m.title}`}
                     loading="lazy"
-                    className={`h-full w-full object-cover transition duration-500 group-hover:scale-108 ${
+                    className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${
                       !m.inStock ? "grayscale-[45%] brightness-75" : ""
                     }`}
                   />
-                  <span className="font-display absolute left-2.5 top-2.5 rounded-full bg-black/80 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                  <span className="absolute left-3 top-3 bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#22211e]">
                     {m.code}
                   </span>
                   {!m.inStock && (
-                    <span className="font-display absolute bottom-2.5 right-2.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
+                    <span className="absolute bottom-3 right-3 bg-red-700 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
                       Sin stock
                     </span>
                   )}
                 </button>
 
-                <div className="flex flex-1 flex-col gap-2.5 p-3.5">
-                  <h3 className="text-sm font-bold leading-snug">{m.title}</h3>
+                <div className="flex flex-1 flex-col gap-3 p-4">
+                  <h3 className="text-xl font-medium leading-snug">{m.title}</h3>
                   {m.inStock ? (
                     <button
                       type="button"
@@ -127,7 +136,7 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
                           unitPrice: null,
                         })
                       }
-                      className="btn-sheen mt-auto inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--teal)] px-3 py-2 text-xs font-semibold text-white transition hover:opacity-95"
+                      className="btn-sheen mt-auto inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--charcoal)] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--sage)] dark:bg-[var(--sage)] dark:hover:bg-[var(--sage-dark)]"
                     >
                       <ShoppingBag className="h-3.5 w-3.5" />
                       <span>Agregar</span>
@@ -137,7 +146,7 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
                       href={buildWaUrl(waMessageFor(m))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex w-full items-center justify-center rounded-full border border-[var(--line)] bg-transparent px-3 py-2 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]"
+                      className="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--line)] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ink)] transition hover:border-[var(--ink)]"
                     >
                       Consultar reposición
                     </a>
@@ -153,18 +162,18 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
         <div
           role="dialog"
           aria-modal="true"
-          className="animate-fade-in fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-md"
+          className="animate-fade-in fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-sm"
           onClick={() => setLightboxIdx(null)}
         >
           <div
-            className="animate-modal-pop relative w-full max-w-[620px] overflow-hidden rounded-[8px_28px_8px_8px] border border-[var(--line)] bg-[var(--surface)]/95 shadow-2xl backdrop-blur-xl"
+            className="animate-modal-pop relative w-full max-w-[640px] overflow-hidden border border-[var(--line)] bg-[var(--surface)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxIdx(null)}
               aria-label="Cerrar vista ampliada"
-              className="absolute right-3 top-3 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full bg-black/75 text-white hover:bg-[var(--teal)]"
+              className="absolute right-3 top-3 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-black/70 text-white hover:bg-[var(--sage)]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -175,7 +184,7 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
                 setLightboxIdx((i) => (i - 1 + filtered.length) % filtered.length)
               }
               aria-label="Modelo anterior"
-              className="absolute left-3 top-[42%] z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-black/75 text-white hover:bg-[var(--teal)]"
+              className="absolute left-3 top-[42%] z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-black/65 text-white hover:bg-[var(--sage)]"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
@@ -183,25 +192,25 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
             <img
               src={activeModal.imageUrl}
               alt={`${activeModal.code} - ${activeModal.title}`}
-              className="max-h-[70vh] w-full bg-[#101517] object-contain"
+              className="max-h-[70vh] w-full bg-[#181816] object-contain"
             />
 
             <button
               type="button"
               onClick={() => setLightboxIdx((i) => (i + 1) % filtered.length)}
               aria-label="Modelo siguiente"
-              className="absolute right-3 top-[42%] z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-black/75 text-white hover:bg-[var(--teal)]"
+              className="absolute right-3 top-[42%] z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-black/65 text-white hover:bg-[var(--sage)]"
             >
               <ChevronRight className="h-6 w-6" />
             </button>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-5">
               <div>
-                <span className="text-xs font-bold uppercase text-[var(--teal)]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--sage)]">
                   {activeModal.code}
                   {!activeModal.inStock ? " · SIN STOCK" : ""}
                 </span>
-                <h3 className="text-lg font-bold">{activeModal.title}</h3>
+                <h3 className="text-2xl font-medium">{activeModal.title}</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {activeModal.inStock && (
@@ -217,19 +226,19 @@ export default function ModelsGallery({ initialModels = [], limit = 0, showContr
                       });
                       setLightboxIdx(null);
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--teal)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+                    className="btn-sheen inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-[var(--charcoal)] px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-[var(--sage)]"
                   >
-                    <ShoppingBag className="h-4 w-4" />
-                    <span>Agregar al carrito</span>
+                    <ShoppingBag className="h-3.5 w-3.5" />
+                    <span>Agregar al pedido</span>
                   </button>
                 )}
                 <a
                   href={buildWaUrl(waMessageFor(activeModal))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[var(--wa)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--wa-hover)]"
+                  className="inline-flex min-h-11 items-center rounded-full bg-[var(--wa)] px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-[var(--wa-hover)]"
                 >
-                  {activeModal.inStock ? "Consultar directo" : "Consultar reposición"}
+                  {activeModal.inStock ? "Consultar" : "Consultar reposición"}
                 </a>
               </div>
             </div>

@@ -4,13 +4,13 @@ import { buildWaUrl } from "@/lib/config";
 export default function WhatsAppFab() {
   return (
     <a
-      href={buildWaUrl("Hola Camila! Quiero hacer una consulta sobre los revestimientos.")}
+      href={buildWaUrl("Hola Camila! Quiero hacer una consulta sobre los revestimientos de Paneles1313.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Consultar por WhatsApp con Camila"
-      className="animate-fab-pulse btn-sheen fixed bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[var(--wa-hover)]"
+      className="btn-sheen fixed bottom-5 right-5 z-20 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[var(--wa-hover)]"
     >
-      <MessageCircle className="h-5 w-5" />
+      <MessageCircle className="h-4 w-4" />
       <span>WhatsApp</span>
     </a>
   );

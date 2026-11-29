@@ -1,4 +1,5 @@
 import AdminPanel from "@/components/AdminPanel";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE } from "@/lib/config";
 import { isNeonConfigured, listModels } from "@/lib/models-store";
 
@@ -14,20 +15,18 @@ export default async function AdminPage() {
 
   return (
     <>
-      <header className="mx-auto max-w-[1120px] px-5 pb-4 pt-9">
-        <span className="mb-3 inline-block rounded-full bg-[var(--teal)]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
-          Panel de gestión · Preparado para Neon + Vercel
-        </span>
-        <h1 className="mb-2.5 text-3xl font-extrabold sm:text-5xl">
+      <header className="mx-auto max-w-[1200px] px-6 pb-6 pt-12">
+        <Breadcrumbs current="Panel de gestión" />
+        <h1 className="mb-3 text-4xl font-medium tracking-tight sm:text-6xl">
           Gestión de modelos y stock
         </h1>
-        <p className="m-0 max-w-[60ch] text-[var(--muted)]">
+        <p className="m-0 max-w-xl text-sm text-[var(--muted)] sm:text-base">
           Desde acá <strong>{SITE.contactName}</strong> puede cargar nuevos diseños, marcar{" "}
           <strong>Sin stock</strong> o retirar modelos del catálogo.
         </p>
       </header>
 
-      <section className="mx-auto max-w-[1120px] px-5 py-8">
+      <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-6">
         <AdminPanel initialModels={models} source={isNeonConfigured() ? "neon" : "json"} />
       </section>
     </>
