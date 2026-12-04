@@ -3,34 +3,34 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Paleta Editorial (4 colores armónicos inspirados en diseño1.png + alto contraste WCAG) */
-  --bg: #f7f5f0;
+  /* Paleta Editorial Taupe / Arena elegida por la clienta (cambio-color.jpeg) */
+  --bg: #f8f6f2;
   --surface: #ffffff;
-  --surface-soft: #efece4;
+  --surface-soft: #f0ece5;
   --ink: #22211e;
-  --muted: #5d5a52;
-  --sage: #5e715d;
-  --sage-dark: #485847;
-  --charcoal: #36342f;
-  --sand: #dcd6c8;
+  --muted: #5d5952;
+  --sage: #7c6b59;
+  --sage-dark: #635445;
+  --charcoal: #322f2b;
+  --sand: #dcd5c9;
   --wa: #1b7f4b;
   --wa-hover: #14663b;
-  --line: #e4dfd4;
+  --line: #e6e0d6;
 }
 
 :root[data-theme="dark"] {
-  --bg: #181816;
-  --surface: #22211e;
-  --surface-soft: #2b2925;
+  --bg: #181715;
+  --surface: #22201d;
+  --surface-soft: #2c2925;
   --ink: #f4f1ea;
-  --muted: #b5b0a4;
-  --sage: #7e957d;
-  --sage-dark: #637962;
-  --charcoal: #1f1e1b;
-  --sand: #3c3932;
+  --muted: #b8b2a6;
+  --sage: #b39f89;
+  --sage-dark: #9a8670;
+  --charcoal: #1e1c19;
+  --sand: #3e3a34;
   --wa: #2aa363;
   --wa-hover: #218852;
-  --line: #34322c;
+  --line: #36322d;
 }
 
 html {

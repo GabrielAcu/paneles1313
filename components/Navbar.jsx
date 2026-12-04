@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, Moon, Search, ShoppingBag, Sparkles, Sun, X } from "lucide-react";
+import { Instagram, Menu, Moon, Search, ShoppingBag, Sparkles, Sun, X } from "lucide-react";
 import { SITE } from "@/lib/config";
 import { useCart } from "@/components/CartContext";
 
@@ -112,6 +112,17 @@ export default function Navbar() {
               />
             </form>
 
+            <a
+              href={SITE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${SITE.handle}`}
+              title={`Seguinos en ${SITE.handle}`}
+              className="hidden h-10 w-10 place-items-center rounded-full text-white/85 transition hover:bg-white/10 hover:text-white sm:grid"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -193,6 +204,16 @@ export default function Navbar() {
                 <Sparkles className="h-4 w-4" />
                 <span>Calculá tu espacio</span>
               </Link>
+
+              <a
+                href={SITE.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 flex items-center justify-between rounded-xl border border-white/15 px-4 py-3 text-xs uppercase tracking-[0.12em] text-white/90"
+              >
+                <span>Instagram {SITE.handle}</span>
+                <Instagram className="h-4 w-4" />
+              </a>
 
               <button
                 type="button"
