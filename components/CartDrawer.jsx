@@ -70,8 +70,8 @@ export default function CartDrawer() {
                 Tu pedido está vacío
               </p>
               <p className="m-0 max-w-xs text-sm">
-                Agregá placas, pisos o modelos del catálogo para enviárselo listo a{" "}
-                {SITE.contactName} por WhatsApp.
+                Agregá placas, pisos o modelos del catálogo para enviarle tu pedido a uno de
+                nuestros representantes por WhatsApp.
               </p>
             </div>
           ) : (
@@ -192,7 +192,7 @@ export default function CartDrawer() {
               className="btn-sheen inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--wa)] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--wa-hover)]"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Enviar pedido a {SITE.contactName}</span>
+              <span>Enviar pedido por WhatsApp</span>
             </a>
           </div>
         )}

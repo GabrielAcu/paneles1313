@@ -12,9 +12,9 @@ CREATE TABLE IF NOT EXISTS models (
 -- Carga inicial de los 19 modelos reales de Espacio Revestido
 INSERT INTO models (code, title, category, image_url, in_stock) VALUES
   ('Cód. 152', 'Mármol Blanco y Dorado', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.35%20(1).jpeg', TRUE),
-  ('Cód. D-250', 'Mármol Blanco, Gris y Oro', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.39.jpeg', TRUE),
+  ('Cód. D-250', 'Mármol Blanco, Azul y Oro', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.39.jpeg', TRUE),
   ('Cód. 216', 'Mármol Blanco y Gris Veteado', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.37%20(3).jpeg', TRUE),
-  ('Calacatta Oro', 'Mármol Blanco, Gris y Dorado', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.38%20(3).jpeg', TRUE),
+  ('Calacatta Oro', 'Mármol Blanco, Azul y Dorado', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.38%20(3).jpeg', TRUE),
   ('Negro Marquina', 'Mármol Negro Vetas Blancas', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.38%20(2).jpeg', TRUE),
   ('Gris Piedra', 'Mármol Gris Ahumado', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.38%20(1).jpeg', TRUE),
   ('Cód. 179', 'Mármol Gris Violáceo y Cobre', 'marmol', '/img/modelos/WhatsApp%20Image%202026-11-27%20at%2013.06.37%20(1).jpeg', TRUE),

@@ -25,20 +25,20 @@ export default function Calculator() {
   let qtyText = "Según rollo / tira";
   let priceText = "A confirmar";
   let calcCount = 1;
-  let waMsg = `Hola Camila! Quiero cotizar paneles de listones o vinilos en Paneles1313 para una superficie de ${w} m × ${h} m (${areaText}). ¿Me pasás opciones y precios?`;
+  let waMsg = `Hola! Quiero cotizar paneles de listones o vinilos en Paneles1313 para una superficie de ${w} m × ${h} m (${areaText}). ¿Me pasás opciones y precios?`;
 
   if (product === "placas") {
     calcCount = Math.ceil(area / 0.36);
     const total = Math.floor(calcCount / 10) * 45000 + (calcCount % 10) * 5000;
     qtyText = `${calcCount} ${calcCount === 1 ? "placa" : "placas"}`;
     priceText = formatARS(total);
-    waMsg = `Hola Camila! Usé la calculadora de Paneles1313 para Placas símil mármol 60x60: ${w} m × ${h} m (${areaText}). Me dio aprox. ${qtyText} (estimado ${priceText}). ¿Tienen stock?`;
+    waMsg = `Hola! Usé la calculadora de Paneles1313 para Placas símil mármol 60x60: ${w} m × ${h} m (${areaText}). Me dio aprox. ${qtyText} (estimado ${priceText}). ¿Tienen stock?`;
   } else if (product === "piso") {
     calcCount = Math.ceil(area / 0.135);
     const total = calcCount * 3000;
     qtyText = `${calcCount} ${calcCount === 1 ? "listón" : "listones"}`;
     priceText = formatARS(total);
-    waMsg = `Hola Camila! Usé la calculadora de Paneles1313 para Piso autoadhesivo 90x15: ${w} m × ${h} m (${areaText}). Me dio aprox. ${qtyText} (estimado ${priceText}). ¿Tienen stock?`;
+    waMsg = `Hola! Usé la calculadora de Paneles1313 para Piso autoadhesivo 90x15: ${w} m × ${h} m (${areaText}). Me dio aprox. ${qtyText} (estimado ${priceText}). ¿Tienen stock?`;
   }
 
   function handleAddCalculated() {

@@ -24,7 +24,7 @@ export default async function ModelosPage({ searchParams }) {
         </h1>
         <p className="m-0 max-w-xl text-sm text-[var(--muted)] sm:text-base">
           Tocá cualquier foto para verla en detalle, buscá por código o agregá directo a tu pedido
-          para enviar a <strong>{SITE.contactName}</strong>.
+          para consultar con <strong>uno de nuestros representantes</strong>.
         </p>
       </header>
 

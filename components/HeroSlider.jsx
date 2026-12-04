@@ -132,12 +132,12 @@ export default function HeroSlider({ modelCount = 19 }) {
               {current.ctaLabel}
             </Link>
             <a
-              href={buildWaUrl("Hola Camila! Quiero consultar por los revestimientos de Paneles1313.")}
+              href={buildWaUrl("Hola! Quiero consultar por los revestimientos de Paneles1313.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/60 bg-black/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white hover:text-[#22211e]"
             >
-              Consultar con {SITE.contactName}
+              Asesoría por WhatsApp
             </a>
           </div>
         </div>

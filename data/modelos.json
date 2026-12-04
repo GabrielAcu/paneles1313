@@ -1,8 +1,8 @@
 [
   { "id": 1, "code": "Cód. 152", "title": "Mármol Blanco y Dorado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.35 (1).jpeg", "inStock": true },
-  { "id": 2, "code": "Cód. D-250", "title": "Mármol Blanco, Gris y Oro", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.39.jpeg", "inStock": true },
+  { "id": 2, "code": "Cód. D-250", "title": "Mármol Blanco, Azul y Oro", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.39.jpeg", "inStock": true },
   { "id": 3, "code": "Cód. 216", "title": "Mármol Blanco y Gris Veteado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.37 (3).jpeg", "inStock": true },
-  { "id": 4, "code": "Calacatta Oro", "title": "Mármol Blanco, Gris y Dorado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (3).jpeg", "inStock": true },
+  { "id": 4, "code": "Calacatta Oro", "title": "Mármol Blanco, Azul y Dorado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (3).jpeg", "inStock": true },
   { "id": 5, "code": "Negro Marquina", "title": "Mármol Negro Vetas Blancas", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (2).jpeg", "inStock": true },
   { "id": 6, "code": "Gris Piedra", "title": "Mármol Gris Ahumado", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.38 (1).jpeg", "inStock": true },
   { "id": 7, "code": "Cód. 179", "title": "Mármol Gris Violáceo y Cobre", "category": "marmol", "file": "WhatsApp Image 2026-11-27 at 13.06.37 (1).jpeg", "inStock": true },

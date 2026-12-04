@@ -6,12 +6,22 @@ export default function Footer() {
     <footer className="border-t border-[var(--line)] bg-[var(--surface)] pb-24 pt-16 text-sm text-[var(--muted)]">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 sm:grid-cols-3">
         <div>
-          <strong className="mb-3 block text-base font-bold uppercase tracking-[0.18em] text-[var(--ink)]">
-            {SITE.brand}
-          </strong>
+          <div className="mb-3 flex items-center gap-3">
+            <img
+              src="/img/logo-paneles1313.jpeg"
+              alt={`Logo ${SITE.brand}`}
+              className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-[var(--line)] shadow-sm"
+            />
+            <div>
+              <strong className="block text-base font-bold uppercase tracking-[0.16em] text-[var(--ink)]">
+                {SITE.brand}
+              </strong>
+              <span className="text-xs text-[var(--sage)]">Diseño · Calidad · Estilo</span>
+            </div>
+          </div>
           <p className="m-0 max-w-xs leading-relaxed">
-            Revestimientos para paredes y pisos sin obra. Atención personalizada por{" "}
-            {SITE.contactName} y colocación opcional junto a {SITE.partnerName}.
+            Revestimientos para paredes y pisos sin obra. Asesoría real con uno de nuestros
+            representantes y colocación opcional junto a {SITE.partnerName}.
           </p>
         </div>
 
@@ -55,7 +65,7 @@ export default function Footer() {
           <p className="mb-2">
             WhatsApp:{" "}
             <a
-              href={buildWaUrl("Hola Camila! Quiero hacer una consulta.")}
+              href={buildWaUrl("Hola! Quiero hacer una consulta sobre los revestimientos de Paneles1313.")}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--sage)]"
@@ -63,10 +73,21 @@ export default function Footer() {
               {SITE.phoneDisplay}
             </a>
           </p>
-          <p className="mb-4">
+          <p className="mb-2">
             Instagram:{" "}
             <a
               href={SITE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--sage)]"
+            >
+              {SITE.handle}
+            </a>
+          </p>
+          <p className="mb-4">
+            TikTok:{" "}
+            <a
+              href={SITE.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--sage)]"

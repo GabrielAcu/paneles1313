@@ -99,7 +99,7 @@ export function CartProvider({ children }) {
 
   function buildOrderWhatsAppUrl() {
     const lines = [
-      `Hola ${SITE.contactName}! Te paso mi pedido desde ${SITE.brand}:`,
+      `Hola! Te paso mi pedido desde ${SITE.brand}:`,
       "",
       ...items.map((item) => {
         const sub = calcItemSubtotal(item);

@@ -21,7 +21,7 @@ export default async function AdminPage() {
           Gestión de modelos y stock
         </h1>
         <p className="m-0 max-w-xl text-sm text-[var(--muted)] sm:text-base">
-          Desde acá <strong>{SITE.contactName}</strong> puede cargar nuevos diseños, marcar{" "}
+          Desde acá podés cargar nuevos diseños, marcar{" "}
           <strong>Sin stock</strong> o retirar modelos del catálogo.
         </p>
       </header>

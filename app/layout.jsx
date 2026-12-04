@@ -9,7 +9,11 @@ import WhatsAppFab from "@/components/WhatsAppFab";
 export const metadata = {
   title: "Paneles1313 · Revestimientos para paredes y pisos sin obra",
   description:
-    "Placas símil mármol, paneles de listones símil madera, vinilos y pisos autoadhesivos para renovar tus espacios sin obra. Consultá con Camila por WhatsApp.",
+    "Placas símil mármol, paneles de listones símil madera, vinilos y pisos autoadhesivos para renovar tus espacios sin obra. Asesoría real con uno de nuestros representantes por WhatsApp.",
+  icons: {
+    icon: "/img/logo-paneles1313.jpeg",
+    apple: "/img/logo-paneles1313.jpeg",
+  },
 };
 
 export default function RootLayout({ children }) {

@@ -27,8 +27,8 @@ const BENEFITS = [
   },
   {
     icon: Heart,
-    title: "Atención directa",
-    text: `Asesoramiento real con ${SITE.contactName}.`,
+    title: "Asesoría real",
+    text: "Atención directa con uno de nuestros representantes.",
   },
 ];
 
@@ -121,7 +121,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href={buildWaUrl(
-                    "Hola Camila! Quiero consultar por revestimientos con colocación de Gabriel Construcciones."
+                    "Hola! Quiero consultar por revestimientos con colocación de Gabriel Construcciones."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -171,7 +171,7 @@ export default async function HomePage() {
             {
               num: "02",
               title: "Armá tu pedido",
-              body: `Agregá al carrito y envialo por WhatsApp a ${SITE.contactName} (${SITE.phoneDisplay}) en un clic.`,
+              body: `Agregá al carrito y envialo por WhatsApp a nuestro equipo (${SITE.phoneDisplay}) en un clic.`,
             },
             {
               num: "03",

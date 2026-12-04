@@ -33,21 +33,29 @@ const ROOMS = [
   {
     num: "01",
     title: "Cocina y mesada",
+    image: "/img/ambientes/cocina.jpg",
+    alt: "Cocina renovada con placas símil mármol blanco y dorado",
     text: "Placas símil mármol sobre azulejos o vinilos autoadhesivos para renovar alacenas.",
   },
   {
     num: "02",
     title: "Living y TV",
+    image: "/img/ambientes/living.jpg",
+    alt: "Living moderno con pared de paneles de listones símil madera y piso vinílico",
     text: "Paneles de listones símil madera en la pared principal combinados con piso vinílico.",
   },
   {
     num: "03",
     title: "Baño y lavadero",
+    image: "/img/placas-marmol.jpg",
+    alt: "Placas símil mármol resistentes a la humedad para baño y lavadero",
     text: "Placas resistentes a la humedad ambiental, sin picar cerámicos ni levantar polvo.",
   },
   {
     num: "04",
     title: "Dormitorio y muebles",
+    image: "/img/paneles-listones.jpg",
+    alt: "Paneles de listones símil madera ideales para respaldo de cama y muebles",
     text: "Respaldos de cama con listones o actualización de placares y mesas con vinilo.",
   },
 ];
@@ -71,7 +79,7 @@ const FAQS = [
   },
   {
     q: "¿Cómo consulto stock actual, envíos y medios de pago?",
-    a: `Directamente por WhatsApp con ${SITE.contactName} al ${SITE.phoneDisplay}.`,
+    a: `Directamente por WhatsApp con uno de nuestros representantes al ${SITE.phoneDisplay}.`,
   },
 ];
 
@@ -133,7 +141,7 @@ export default function ColocacionPage() {
             <div className="flex flex-col items-start gap-2 md:items-end md:text-right">
               <a
                 href={buildWaUrl(
-                  "Hola Camila! Quiero consultar por revestimientos incluyendo el servicio de colocación con Gabriel Construcciones."
+                  "Hola! Quiero consultar por revestimientos incluyendo el servicio de colocación con Gabriel Construcciones."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -158,12 +166,22 @@ export default function ColocacionPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ROOMS.map((r, idx) => (
               <Reveal key={r.num} variant="up" delay={idx * 75} className="flex">
-                <article className="w-full border border-[var(--line)] bg-[var(--bg)] p-6">
-                  <span className="font-serif-display mb-2 block text-3xl text-[var(--sage)]">
-                    {r.num}
-                  </span>
-                  <h3 className="mb-2 text-2xl font-medium">{r.title}</h3>
-                  <p className="m-0 text-sm text-[var(--muted)]">{r.text}</p>
+                <article className="editorial-card group flex w-full flex-col overflow-hidden bg-[var(--bg)]">
+                  <div className="relative overflow-hidden bg-[var(--surface-soft)]">
+                    <img
+                      src={r.image}
+                      alt={r.alt}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <span className="font-serif-display absolute left-3 top-3 bg-[#f8f6f2]/95 px-2.5 py-0.5 text-sm font-semibold text-[#22211e]">
+                      {r.num}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="mb-2 text-2xl font-medium">{r.title}</h3>
+                    <p className="m-0 text-sm text-[var(--muted)]">{r.text}</p>
+                  </div>
                 </article>
               </Reveal>
             ))}
