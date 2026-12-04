@@ -64,11 +64,10 @@ export default function ModelsGallery({
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition ${
-                  category === c.id
+                className={`min-h-10 cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition ${category === c.id
                     ? "border-[var(--charcoal)] bg-[var(--charcoal)] text-white dark:border-[var(--sage)] dark:bg-[var(--sage)]"
                     : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
-                }`}
+                  }`}
               >
                 {c.label}
               </button>
@@ -108,11 +107,10 @@ export default function ModelsGallery({
                     src={m.imageUrl}
                     alt={`${m.code} · ${m.title}`}
                     loading="lazy"
-                    className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${
-                      !m.inStock ? "grayscale-[45%] brightness-75" : ""
-                    }`}
+                    className={`h-full w-full object-cover object-top transition duration-700 group-hover:scale-105 ${!m.inStock ? "grayscale-[45%] brightness-75" : ""
+                      }`}
                   />
-                  <span className="absolute left-3 top-3 bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#22211e]">
+                  <span className="absolute right-0 top-0 min-w-[50%] rounded-bl-xl bg-[var(--charcoal)] px-3 py-2 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-[#f8f6f2] shadow-sm">
                     {m.code}
                   </span>
                   {!m.inStock && (
