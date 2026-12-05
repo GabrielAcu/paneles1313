@@ -6,17 +6,19 @@ export default function Footer() {
     <footer className="border-t border-[var(--line)] bg-[var(--surface)] pb-24 pt-16 text-sm text-[var(--muted)]">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 sm:grid-cols-3">
         <div>
-          <div className="mb-3 flex items-center gap-3">
+          <div className="mb-4 flex items-center gap-4">
             <img
               src="/img/logo-paneles1313.jpeg"
               alt={`Logo ${SITE.brand}`}
-              className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-[var(--line)] shadow-sm"
+              className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-[#d4af37]/70 shadow-md"
             />
             <div>
               <strong className="block text-base font-bold uppercase tracking-[0.16em] text-[var(--ink)]">
                 {SITE.brand}
               </strong>
-              <span className="text-xs text-[var(--sage)]">Diseño · Calidad · Estilo</span>
+              <span className="text-xs font-medium text-[var(--sage)]">
+                Diseño · Calidad · Estilo
+              </span>
             </div>
           </div>
           <p className="m-0 max-w-xs leading-relaxed">

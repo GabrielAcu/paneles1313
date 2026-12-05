@@ -108,37 +108,50 @@ export default function HeroSlider({ modelCount = 19 }) {
         <ChevronRight className="h-7 w-7 stroke-[1.5]" />
       </button>
 
-      {/* Contenido editorial inferior izquierdo (exactamente como diseño1.png) */}
-      <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-[1280px] flex-col justify-end px-5 pb-14 pt-28 sm:min-h-[82vh] sm:px-10 sm:pb-16">
-        <div className="max-w-2xl">
-          <h1
-            key={current.title}
-            className="animate-fade-in font-serif-display mb-3 text-5xl font-normal leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
-          >
-            {current.title}
-          </h1>
-          <p
-            key={current.subtitle}
-            className="animate-fade-in mb-7 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base"
-          >
-            {current.subtitle}
-          </p>
+      {/* Contenido editorial + Logo Medallón protagonista */}
+      <div className="relative z-10 mx-auto flex min-h-[76vh] max-w-[1280px] flex-col justify-end px-5 pb-14 pt-24 sm:min-h-[82vh] sm:px-10 sm:pb-16">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          {/* Logo completo en gran formato: centrado arriba en mobile, protagonista a la derecha en desktop */}
+          <div className="order-first flex justify-center md:order-last md:justify-end">
+            <div className="relative rounded-full bg-white/10 p-2 backdrop-blur-md ring-1 ring-white/25 shadow-[0_24px_70px_rgba(0,0,0,0.55)] transition duration-500 hover:scale-[1.03]">
+              <img
+                src="/img/logo-paneles1313.jpeg"
+                alt={`Logo oficial ${SITE.brand}`}
+                className="h-44 w-44 rounded-full object-cover ring-2 ring-[#d4af37]/80 sm:h-52 sm:w-52 lg:h-64 lg:w-64"
+              />
+            </div>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href={current.ctaHref}
-              className="btn-sheen inline-flex min-h-11 items-center justify-center rounded-full bg-white px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#22211e] shadow-lg transition hover:bg-[#f5f2eb]"
+          <div className="max-w-2xl">
+            <h1
+              key={current.title}
+              className="animate-fade-in font-serif-display mb-3 text-5xl font-normal leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
             >
-              {current.ctaLabel}
-            </Link>
-            <a
-              href={buildWaUrl("Hola! Quiero consultar por los revestimientos de Paneles1313.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/60 bg-black/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white hover:text-[#22211e]"
+              {current.title}
+            </h1>
+            <p
+              key={current.subtitle}
+              className="animate-fade-in mb-7 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base"
             >
-              Asesoría por WhatsApp
-            </a>
+              {current.subtitle}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href={current.ctaHref}
+                className="btn-sheen inline-flex min-h-11 items-center justify-center rounded-full bg-white px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#22211e] shadow-lg transition hover:bg-[#f5f2eb]"
+              >
+                {current.ctaLabel}
+              </Link>
+              <a
+                href={buildWaUrl("Hola! Quiero consultar por los revestimientos de Paneles1313.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/60 bg-black/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white hover:text-[#22211e]"
+              >
+                Asesoría por WhatsApp
+              </a>
+            </div>
           </div>
         </div>
 

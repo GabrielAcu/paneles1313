@@ -63,14 +63,9 @@ export default function Navbar() {
           <div className="flex items-center gap-7">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 text-base font-bold tracking-[0.16em] text-white uppercase transition hover:opacity-90 sm:text-lg"
+              className="text-lg font-bold tracking-[0.18em] text-white uppercase transition hover:opacity-85"
             >
-              <img
-                src="/img/logo-paneles1313.jpeg"
-                alt={`Logo ${SITE.brand}`}
-                className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-[#d4af37]/60 shadow-md"
-              />
-              <span>{SITE.brand}</span>
+              {SITE.brand}
             </Link>
 
             <div className="hidden items-center gap-6 text-[13px] font-medium text-white/85 lg:flex">
