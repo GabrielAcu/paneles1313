@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Package, X } from "lucide-react";
+import SecretLogoTap from "@/components/SecretLogoTap";
 import { buildWaUrl, SITE } from "@/lib/config";
 
 const SLIDES = [
@@ -113,13 +114,14 @@ export default function HeroSlider({ modelCount = 19 }) {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           {/* Logo completo en gran formato: centrado arriba en mobile, protagonista a la derecha en desktop */}
           <div className="order-first flex justify-center md:order-last md:justify-end">
-            <div className="relative rounded-full bg-white/10 p-2 backdrop-blur-md ring-1 ring-white/25 shadow-[0_24px_70px_rgba(0,0,0,0.55)] transition duration-500 hover:scale-[1.03]">
+            <SecretLogoTap className="relative cursor-pointer select-none rounded-full bg-white/10 p-2 backdrop-blur-md ring-1 ring-white/25 shadow-[0_24px_70px_rgba(0,0,0,0.55)] transition duration-500 hover:scale-[1.03]">
               <img
                 src="/img/logo-paneles1313.jpeg"
                 alt={`Logo oficial ${SITE.brand}`}
+                draggable={false}
                 className="h-44 w-44 rounded-full object-cover ring-2 ring-[#d4af37]/80 sm:h-52 sm:w-52 lg:h-64 lg:w-64"
               />
-            </div>
+            </SecretLogoTap>
           </div>
 
           <div className="max-w-2xl">

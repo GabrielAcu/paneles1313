@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Instagram, Menu, Moon, Search, ShoppingBag, Sparkles, Sun, X } from "lucide-react";
@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { href: "/modelos", label: "Modelos" },
   { href: "/colocacion", label: "Colocación" },
   { href: "/colocacion#ambientes", label: "Ambientes" },
-  { href: "/admin", label: "Admin" },
 ];
 
 export default function Navbar() {
@@ -21,6 +20,23 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("light");
   const [search, setSearch] = useState("");
+  const brandTaps = useRef({ count: 0, lastAt: 0 });
+
+  function handleBrandClick(e) {
+    const now = Date.now();
+    if (now - brandTaps.current.lastAt > 2500) {
+      brandTaps.current.count = 1;
+    } else {
+      brandTaps.current.count += 1;
+    }
+    brandTaps.current.lastAt = now;
+
+    if (brandTaps.current.count >= 5) {
+      e.preventDefault();
+      brandTaps.current.count = 0;
+      router.push("/admin");
+    }
+  }
 
   useEffect(() => {
     const saved = localStorage.getItem("er-theme");
@@ -63,7 +79,8 @@ export default function Navbar() {
           <div className="flex items-center gap-7">
             <Link
               href="/"
-              className="text-lg font-bold tracking-[0.18em] text-white uppercase transition hover:opacity-85"
+              onClick={handleBrandClick}
+              className="text-lg font-bold tracking-[0.18em] text-white uppercase transition hover:opacity-85 select-none"
             >
               {SITE.brand}
             </Link>

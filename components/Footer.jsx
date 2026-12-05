@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Calculator, Clock, Sparkles } from "lucide-react";
+import SecretLogoTap from "@/components/SecretLogoTap";
 import { buildWaUrl, SITE } from "@/lib/config";
 
 function WhatsAppSvg({ className = "h-4 w-4" }) {
@@ -85,11 +86,14 @@ export default function Footer() {
         {/* Columna 1: Medallón + identidad + botones de redes a todo color */}
         <div>
           <div className="mb-4 flex items-center gap-4">
-            <img
-              src="/img/logo-paneles1313.jpeg"
-              alt={`Logo ${SITE.brand}`}
-              className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-[#d4af37]/80 shadow-lg"
-            />
+            <SecretLogoTap className="shrink-0 cursor-pointer select-none">
+              <img
+                src="/img/logo-paneles1313.jpeg"
+                alt={`Logo ${SITE.brand}`}
+                draggable={false}
+                className="h-20 w-20 rounded-full object-cover ring-2 ring-[#d4af37]/80 shadow-lg"
+              />
+            </SecretLogoTap>
             <div>
               <strong className="block text-lg font-bold uppercase tracking-[0.18em] text-white">
                 {SITE.brand}
@@ -280,9 +284,6 @@ export default function Footer() {
           </span>
           <div className="flex flex-wrap items-center gap-4">
             <span>Precios y stock sujetos a confirmación por WhatsApp.</span>
-            <Link href="/admin" className="text-white/65 underline underline-offset-4 hover:text-white">
-              Gestión
-            </Link>
           </div>
         </div>
       </div>

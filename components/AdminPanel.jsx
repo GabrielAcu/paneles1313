@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Database, Plus, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Database, LogOut, Plus, Trash2 } from "lucide-react";
 
 const CAT_LABELS = {
   marmol: "Mármol clásico",
@@ -11,6 +12,7 @@ const CAT_LABELS = {
 };
 
 export default function AdminPanel({ initialModels = [], source = "json" }) {
+  const router = useRouter();
   const [models, setModels] = useState(initialModels);
   const [code, setCode] = useState("");
   const [title, setTitle] = useState("");
@@ -65,6 +67,11 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
     }
   }
 
+  async function handleLogout() {
+    await fetch("/api/admin/auth", { method: "DELETE" });
+    router.refresh();
+  }
+
   const inStockCount = models.filter((m) => m.inStock).length;
 
   return (
@@ -79,12 +86,22 @@ export default function AdminPanel({ initialModels = [], source = "json" }) {
               : "Modo local (JSON) · Listo para conectar Neon vía DATABASE_URL en Vercel"}
           </span>
         </div>
-        <Link
-          href="/modelos"
-          className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--sage)] underline underline-offset-4"
-        >
-          Ver catálogo →
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/modelos"
+            className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--sage)] underline underline-offset-4"
+          >
+            Ver catálogo →
+          </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-red-600 hover:text-red-600"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[360px_1fr]">

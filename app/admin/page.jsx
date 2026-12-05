@@ -1,5 +1,7 @@
 import AdminPanel from "@/components/AdminPanel";
+import AdminPinGate from "@/components/AdminPinGate";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { SITE } from "@/lib/config";
 import { isNeonConfigured, listModels } from "@/lib/models-store";
 
@@ -11,6 +13,12 @@ export const metadata = {
 };
 
 export default async function AdminPage() {
+  const authed = await isAdminAuthenticated();
+
+  if (!authed) {
+    return <AdminPinGate />;
+  }
+
   const models = await listModels();
 
   return (
@@ -21,8 +29,8 @@ export default async function AdminPage() {
           Gestión de modelos y stock
         </h1>
         <p className="m-0 max-w-xl text-sm text-[var(--muted)] sm:text-base">
-          Desde acá podés cargar nuevos diseños, marcar{" "}
-          <strong>Sin stock</strong> o retirar modelos del catálogo.
+          Desde acá podés cargar nuevos diseños, marcar <strong>Sin stock</strong> o retirar modelos
+          del catálogo.
         </p>
       </header>
 

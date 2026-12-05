@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { deleteModel, toggleModelStock } from "@/lib/models-store";
 
 export const dynamic = "force-dynamic";
 
 export async function PATCH(request, context) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+  }
   try {
     const { id } = await context.params;
     const body = await request.json();
@@ -21,6 +25,9 @@ export async function PATCH(request, context) {
 }
 
 export async function DELETE(_request, context) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+  }
   try {
     const { id } = await context.params;
     await deleteModel(Number(id));
