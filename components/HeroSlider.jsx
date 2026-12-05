@@ -29,7 +29,7 @@ const SLIDES = [
     alt: "Paneles de listones símil madera para paredes",
     title: "Calidez y diseño en relieve",
     subtitle:
-      "Paneles acanalados símil madera con opción de colocación profesional junto a Gabriel Construcciones.",
+      "Paneles acanalados símil madera para transformar livings, respaldos y paredes en minutos.",
     ctaLabel: "VER COLOCACIÓN",
     ctaHref: "/colocacion",
   },

@@ -1,6 +1,7 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
+import InstallVideoSection from "@/components/InstallVideoSection";
 import Reveal from "@/components/Reveal";
-import { buildWaUrl, SITE } from "@/lib/config";
+import { SITE } from "@/lib/config";
 
 export const metadata = {
   title: `Colocación, ambientes y preguntas · ${SITE.brand}`,
@@ -66,8 +67,8 @@ const FAQS = [
     a: "Sí, siempre que los azulejos estén firmes y la superficie esté limpia, seca y desengrasada.",
   },
   {
-    q: "¿Ofrecen servicio de colocación si no quiero instalarlo yo?",
-    a: `¡Sí! Trabajamos en conjunto con ${SITE.partnerName}. La mano de obra tiene un costo adicional que se cotiza según las medidas y el estado de la superficie.`,
+    q: "¿Necesito herramientas especiales para colocar las placas?",
+    a: "No. Solo necesitás un cúter o trincheta bien afilada para los recortes, cinta métrica y un paño limpio para presionar bien las piezas.",
   },
   {
     q: "¿Qué superficie requiere el piso autoadhesivo?",
@@ -89,19 +90,21 @@ export default function ColocacionPage() {
       <header className="mx-auto max-w-[1200px] px-6 pb-6 pt-12">
         <Breadcrumbs current="Colocación y FAQ" />
         <h1 className="mb-3 text-4xl font-medium tracking-tight sm:text-6xl">
-          Colocación, ambientes y preguntas
+          Cómo instalarlo, ambientes y preguntas
         </h1>
         <p className="m-0 max-w-xl text-sm text-[var(--muted)] sm:text-base">
-          Todo lo necesario para instalar tus revestimientos de forma prolija, o coordinar el
-          trabajo completo junto a <strong>{SITE.partnerName}</strong>.
+          Mirá el video real de instalación paso a paso y todo lo que necesitás saber para renovar
+          tus paredes y pisos en un día.
         </p>
       </header>
+
+      <InstallVideoSection />
 
       <section className="mx-auto max-w-[1200px] px-6 py-12" id="colocacion">
         <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--sage)]">
           Guía rápida
         </span>
-        <h2 className="mb-8 text-3xl font-medium sm:text-4xl">Colocación y cuidados</h2>
+        <h2 className="mb-8 text-3xl font-medium sm:text-4xl">4 claves para un resultado perfecto</h2>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TIPS.map((t, idx) => (
@@ -116,45 +119,6 @@ export default function ColocacionPage() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal variant="up" delay={100}>
-          <aside
-            aria-label={`Servicio de colocación con ${SITE.partnerName}`}
-            className="mt-8 grid items-center gap-6 border-2 border-[var(--sage)] bg-[var(--surface)] p-7 sm:p-10 md:grid-cols-[1.35fr_auto]"
-          >
-            <div>
-              <span className="mb-2.5 inline-block text-xs font-bold uppercase tracking-[0.16em] text-[var(--sage)]">
-                Servicio opcional · Trabajo en conjunto
-              </span>
-              <h3 className="mb-2.5 text-3xl font-medium">¿Preferís que lo coloquemos por vos?</h3>
-              <p className="mb-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-                En <strong>{SITE.brand}</strong> trabajamos en conjunto con{" "}
-                <strong>{SITE.partnerName}</strong> para ofrecerte una colocación prolija, rápida y
-                de confianza. Ideal para quienes prefieren recibir su espacio listo sin ocuparse de
-                cortes ni herramientas.
-              </p>
-              <p className="m-0 border-l-2 border-[var(--sage)] bg-[var(--bg)] px-4 py-2.5 text-xs text-[var(--muted)]">
-                La mano de obra tiene un <strong>costo adicional</strong> al valor de los materiales
-                y se cotiza según la superficie y el revestimiento elegido.
-              </p>
-            </div>
-            <div className="flex flex-col items-start gap-2 md:items-end md:text-right">
-              <a
-                href={buildWaUrl(
-                  "Hola! Quiero consultar por revestimientos incluyendo el servicio de colocación con Gabriel Construcciones."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sheen inline-flex min-h-12 items-center rounded-full bg-[var(--wa)] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[var(--wa-hover)]"
-              >
-                Consultar material + colocación
-              </a>
-              <small className="text-xs text-[var(--muted)]">
-                Coordinamos materiales y colocación en conjunto
-              </small>
-            </div>
-          </aside>
-        </Reveal>
       </section>
 
       <section className="border-y border-[var(--line)] bg-[var(--surface)] py-16" id="ambientes">

@@ -23,7 +23,6 @@ export function formatARS(value) {
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [withInstall, setWithInstall] = useState(false);
   const [customerNote, setCustomerNote] = useState("");
   const [hydrated, setHydrated] = useState(false);
 
@@ -118,9 +117,6 @@ export function CartProvider({ children }) {
     if (hasUnpriced) {
       lines.push("*(Algunos ítems requieren confirmar precio según medida/rollo)*");
     }
-    if (withInstall) {
-      lines.push(`+ También quiero cotizar colocación con ${SITE.partnerName}.`);
-    }
     if (customerNote.trim()) {
       lines.push(`Nota / zona: ${customerNote.trim()}`);
     }
@@ -135,8 +131,6 @@ export function CartProvider({ children }) {
         items,
         isOpen,
         setIsOpen,
-        withInstall,
-        setWithInstall,
         customerNote,
         setCustomerNote,
         addItem,

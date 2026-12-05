@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, Heart, Layers, ShieldCheck, Sparkles } from "lucide-react";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import CatalogGrid from "@/components/CatalogGrid";
 import HeroSlider from "@/components/HeroSlider";
+import InstallVideoSection from "@/components/InstallVideoSection";
 import ModelsGallery from "@/components/ModelsGallery";
+import QuickPackSlider from "@/components/QuickPackSlider";
 import Reveal from "@/components/Reveal";
-import { buildWaUrl, SITE } from "@/lib/config";
+import RoomVisualizer from "@/components/RoomVisualizer";
+import { SITE } from "@/lib/config";
 import { listModels } from "@/lib/models-store";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +22,7 @@ const BENEFITS = [
   {
     icon: Layers,
     title: "Colocación simple",
-    text: `Hacelo vos o con ${SITE.partnerName}.`,
+    text: "Las pegás vos en minutos, sin albañiles.",
   },
   {
     icon: ShieldCheck,
@@ -39,7 +43,7 @@ export default async function HomePage() {
     <>
       <HeroSlider modelCount={models.length} />
 
-      {/* Franja de 4 valores con espacio negativo generoso */}
+      {/* Franja de 4 valores */}
       <section className="border-b border-[var(--line)] bg-[var(--surface)]" aria-label="Ventajas">
         <div className="mx-auto grid max-w-[1200px] gap-6 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map(({ icon: Icon, title, text }, idx) => (
@@ -58,9 +62,19 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 1. Experiencia interactiva: Probador de placas en ambiente real */}
+      <RoomVisualizer models={models} />
+
+      {/* 2. Comparador interactivo Antes y Después */}
+      <BeforeAfterSlider />
+
+      {/* 3. Colección principal */}
       <CatalogGrid />
 
-      {/* Muestrario destacado */}
+      {/* 4. Cotizador express con barra deslizable */}
+      <QuickPackSlider />
+
+      {/* 5. Muestrario destacado */}
       <section className="border-y border-[var(--line)] bg-[var(--surface)] py-20">
         <div className="mx-auto max-w-[1200px] px-6">
           <Reveal variant="up">
@@ -99,58 +113,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Bloque asimétrico editorial: Servicio de colocación con Gabriel Construcciones (Principio #10) */}
-      <section className="mx-auto max-w-[1200px] px-6 py-24">
-        <Reveal variant="up">
-          <div className="grid items-center gap-10 border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-12 md:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--sage)]">
-                Servicio opcional · Trabajo en conjunto
-              </span>
-              <h2 className="mb-4 text-4xl font-medium leading-tight sm:text-5xl">
-                ¿Preferís que lo coloquemos por vos?
-              </h2>
-              <p className="mb-4 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-                Trabajamos en conjunto con <strong>{SITE.partnerName}</strong> para ofrecerte una
-                colocación prolija y de confianza. Ideal si preferís recibir tu ambiente terminado sin
-                preocuparte por cortes ni medidas.
-              </p>
-              <p className="mb-7 text-xs uppercase tracking-[0.12em] text-[var(--muted)]">
-                La colocación tiene un costo adicional según la superficie.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={buildWaUrl(
-                    "Hola! Quiero consultar por revestimientos con colocación de Gabriel Construcciones."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sheen inline-flex min-h-12 items-center rounded-full bg-[var(--sage)] px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:bg-[var(--sage-dark)]"
-                >
-                  Consultar material + colocación
-                </a>
-                <Link
-                  href="/colocacion"
-                  className="inline-flex min-h-12 items-center rounded-full border border-[var(--line)] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink)] transition hover:border-[var(--ink)]"
-                >
-                  Ver guía de colocación
-                </Link>
-              </div>
-            </div>
+      {/* 6. Video real de instalación (reemplaza Gabriel Construcciones) */}
+      <InstallVideoSection />
 
-            <div className="overflow-hidden bg-[var(--surface-soft)]">
-              <img
-                src="/img/piso-autoadhesivo.jpg"
-                alt="Instalación prolija de pisos y revestimientos"
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
-              />
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 3 pasos claros de compra */}
+      {/* 7. 3 pasos claros de compra */}
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
         <Reveal variant="up">
           <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-[var(--sage)]">
@@ -165,8 +131,8 @@ export default async function HomePage() {
           {[
             {
               num: "01",
-              title: "Elegí tu diseño",
-              body: "Explorá los 19 modelos reales o calculá cuántas placas necesitás en la calculadora.",
+              title: "Probá y elegí tu diseño",
+              body: "Usá el probador de ambientes o explorá los 19 modelos reales y calculá cuántas placas necesitás.",
             },
             {
               num: "02",
@@ -176,7 +142,7 @@ export default async function HomePage() {
             {
               num: "03",
               title: "Confirmamos stock",
-              body: `Te pasamos disponibilidad, precio final y coordinamos retiro, envío o colocación con ${SITE.partnerName}.`,
+              body: "Te pasamos disponibilidad, precio final y coordinamos retiro o envío en el día.",
             },
           ].map((step, idx) => (
             <Reveal key={step.num} variant="up" delay={idx * 90} className="flex">

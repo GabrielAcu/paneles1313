@@ -23,7 +23,7 @@ export default function Footer() {
           </div>
           <p className="m-0 max-w-xs leading-relaxed">
             Revestimientos para paredes y pisos sin obra. Asesoría real con uno de nuestros
-            representantes y colocación opcional junto a {SITE.partnerName}.
+            representantes.
           </p>
         </div>
 

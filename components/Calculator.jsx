@@ -10,12 +10,11 @@ function formatARS(value) {
 }
 
 export default function Calculator() {
-  const { addItem, setWithInstall: setCartInstall } = useCart();
+  const { addItem } = useCart();
   const [product, setProduct] = useState("placas");
   const [width, setWidth] = useState("3");
   const [height, setHeight] = useState("2.4");
   const [waste, setWaste] = useState(true);
-  const [withInstall, setWithInstall] = useState(false);
 
   const w = Math.max(0.1, parseFloat(width) || 0);
   const h = Math.max(0.1, parseFloat(height) || 0);
@@ -42,7 +41,6 @@ export default function Calculator() {
   }
 
   function handleAddCalculated() {
-    if (withInstall) setCartInstall(true);
     if (product === "placas") {
       addItem(
         {
@@ -77,10 +75,6 @@ export default function Calculator() {
     }
   }
 
-  if (withInstall) {
-    waMsg += ` También me interesa cotizar la colocación con ${SITE.partnerName}.`;
-  }
-
   return (
     <div className="grid items-center gap-10 border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-10 md:grid-cols-[0.9fr_1.1fr]">
       <div>
@@ -95,8 +89,8 @@ export default function Calculator() {
           esquinas, zócalos o enchufes.
         </p>
         <p className="m-0 border-l-2 border-[var(--sage)] bg-[var(--bg)] px-4 py-3 text-xs leading-relaxed text-[var(--muted)]">
-          ¿Preferís que lo coloquemos? Tildá la opción de colocación y cotizamos la mano de obra
-          junto a <strong>{SITE.partnerName}</strong>.
+          ¿Tenés dudas sobre cómo instalarlas? Mirá nuestro video paso a paso en la sección{" "}
+          <strong>Colocación</strong> o consultanos directo por WhatsApp.
         </p>
       </div>
 
@@ -158,19 +152,6 @@ export default function Calculator() {
             className="h-4 w-4 accent-[var(--sage)]"
           />
           <span>Sumar 10% extra recomendado por recortes</span>
-        </label>
-
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--muted)]">
-          <input
-            type="checkbox"
-            checked={withInstall}
-            onChange={(e) => setWithInstall(e.target.checked)}
-            className="h-4 w-4 accent-[var(--sage)]"
-          />
-          <span>
-            Incluir cotización de colocación con <strong>{SITE.partnerName}</strong> (costo
-            adicional)
-          </span>
         </label>
 
         <div className="grid grid-cols-1 gap-4 border border-[var(--line)] bg-[var(--bg)] p-5 sm:grid-cols-3">

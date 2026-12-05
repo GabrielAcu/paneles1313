@@ -10,8 +10,6 @@ export default function CartDrawer() {
     items,
     isOpen,
     setIsOpen,
-    withInstall,
-    setWithInstall,
     customerNote,
     setCustomerNote,
     updateQty,
@@ -155,19 +153,6 @@ export default function CartDrawer() {
 
         {items.length > 0 && (
           <div className="space-y-3.5 border-t border-[var(--line)] bg-[var(--surface)] p-6">
-            <label className="flex cursor-pointer items-center gap-2.5 text-xs text-[var(--muted)]">
-              <input
-                type="checkbox"
-                checked={withInstall}
-                onChange={(e) => setWithInstall(e.target.checked)}
-                className="h-4 w-4 accent-[var(--sage)]"
-              />
-              <span>
-                Incluir cotización de colocación con <strong>{SITE.partnerName}</strong> (costo
-                adicional)
-              </span>
-            </label>
-
             <input
               type="text"
               value={customerNote}
